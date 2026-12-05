@@ -1266,10 +1266,14 @@ function drawPetClassic(c,p,x,y,s,o){
 // Replaces the classic drawPet (kept as drawPetClassic). Same signature, same local space
 // (origin at the feet, ~150 units tall at scale 1, facing dir), so call sites, anchors and hit areas are unchanged.
 // Poses are cached offscreen per quantised pose + resolution bucket (the rig uses canvas blur filters).
-const CHIBI={k:0.92,cache:new Map(),bytes:0,budget:96e6,useCache:true,hits:0,miss:0,stale:0,errors:0,fT:0,fMiss:0,frameBudget:1,last:new WeakMap(),
- BX:100,BT:232,BB:24};          // sprite box in rig units: x ±BX, y -BT..BB (mermaid adds more below)
+const CHIBI={k:0.92,cache:new Map(),bytes:0,budget:96e6,useCache:true,hits:0,miss:0,stale:0,errors:0,fT:0,fMiss:0,frameBudget:1,fid:0,fF:-1,last:new WeakMap(),
+ BX:100,BT:232,BB:24};
+// GRO-44: sprite memory budget follows the device (navigator.deviceMemory is Chrome/Android only; low-memory devices get 64 MB, everything else 96 MB)
+(function(){const dm=+(navigator.deviceMemory||4);CHIBI.budget=dm<=2?64e6:96e6})();          // sprite box in rig units: x ±BX, y -BT..BB (mermaid adds more below)
 const CHIBI_SP={puppy:1,kitten:1,dragon:1,raptor:1,bunny:1,duck:1,piglet:1,hamster:1,panda:1,unicorn:1,phoenix:1,elephant:1};
 const CHIBI_HAT_COVER={partyHat:1,cap:1,circusHat:1,topHat:1,topHatPurple:1};   // hats that cover the crown: the species' crown tuft / curl must not peek out beside them
+// GRO-44: mermaid tail sway runs on the happy loop clock (24 frames per loop) so its sprites repeat instead of piling up
+function fq_mer(t,ph){const hc=(t||0)*3.5+ph*0.5;return Math.floor(hc/TAU*24)/24*TAU}
 function chibiKey(p){return p&&CHIBI_SP[p.sp]?p.sp:'puppy'}
 function chibiLook(p){
  const L=typeof petLook==='function'?petLook(p):(SP[p.sp]||{});
@@ -1424,22 +1428,24 @@ function chibiSprite(p,o,key,t,ph,P,res){
  const mer=!!o.mermaid;
  const swk=(w.pants==='skirt'||(w.outfit&&/^(party|princess|sun|tutu)_/.test(w.outfit)))?_cq(P.sway,0.2)+':'+_cq(P.flare,0.25):'';
  const k=[key,swk,p.col||'',p.breed||'',p.ears||'',p.sp,w.head,w.shirt,w.pants,w.face,w.outfit||'',mer?1:0,o.goggles?1:0,o.sunnies?1:0,o.bag?1:0,o.dirty?1:0,P.sad,
-  _cq(P.headTilt,0.025),_cq(P.headDy,1),_cq(P.armL.a,0.07),_cq(P.armL.f,0.14),_cq(P.armR.a,0.07),_cq(P.armR.f,0.14),_cq(P.legL.lift,1),_cq(P.legL.a,0.08),_cq(P.legR.lift,1),_cq(P.legR.a,0.08),
-  _cq(P.tail,0.08),_cq(P.ears,0.05),_cq(P.wings,0.06),P.blink>0.6?1:P.blink>0.2?0.35:0,P.sleepy?1:0,P.mouth||'',mer?_cq(Math.sin((t||0)*3.2+ph),0.25):0,res].join('|');
+  _cq(P.headTilt,0.025),_cq(P.headDy,1),_cq(P.armL.a,0.07),_cq(P.armL.f,0.14),_cq(P.armR.a,0.07),_cq(P.armR.f,0.14),mer?0:_cq(P.legL.lift,1),mer?0:_cq(P.legL.a,0.08),mer?0:_cq(P.legR.lift,1),mer?0:_cq(P.legR.a,0.08),
+  mer?0:_cq(P.tail,0.08),_cq(P.ears,0.05),_cq(P.wings,0.06),P.blink>0.6?1:P.blink>0.2?0.35:0,P.sleepy?1:0,P.mouth||'',mer?_cq(Math.sin(fq_mer(t,ph)),0.25):0,res].join('|');
  let e=CHIBI.cache.get(k);
  if(e){CHIBI.cache.delete(k);CHIBI.cache.set(k,e);CHIBI.hits++;return e}
- const now=performance.now();if(now-CHIBI.fT>10){CHIBI.fT=now;CHIBI.fMiss=0}
+ if(CHIBI.fid!==CHIBI.fF){CHIBI.fF=CHIBI.fid;CHIBI.fMiss=0}   // GRO-44: budget per real animation frame (a 10 ms window let slow sprite renders defeat it)
  const lastE=CHIBI.last.get(p);
- if(lastE&&lastE.res===res&&CHIBI.fMiss>=CHIBI.frameBudget&&!CHIBI.noStale){CHIBI.stale++;return lastE}   // spread new frames over several animation frames
+ if(lastE&&Math.abs(lastE.res-res)<0.3&&CHIBI.fMiss>=CHIBI.frameBudget&&!CHIBI.noStale){CHIBI.stale++;return lastE}   // spread new frames over several animation frames
  CHIBI.fMiss++;CHIBI.miss++;
  const BX=CHIBI.BX,BT=CHIBI.BT,BB=CHIBI.BB+(mer?60:0);
  const cw=Math.ceil(BX*2*res),chh=Math.ceil((BT+BB)*res);
  const cv=document.createElement('canvas');cv.width=cw;cv.height=chh;const cc=cv.getContext('2d');
- const q=Object.assign({},P,{x:BX*res,y:BT*res,scale:res,bob:0,sq:1,lean:0,headTilt:_cq(P.headTilt,0.025),headDy:_cq(P.headDy,1)});
+ const q=Object.assign({},P,{x:BX*res,y:BT*res,scale:res,bob:0,sq:1,lean:0,headTilt:_cq(P.headTilt,0.025),headDy:_cq(P.headDy,1)});if(mer){q.legL={lift:0,a:0};q.legR={lift:0,a:0};q.tail=0}   // GRO-44: mermaids draw no legs / tail, so those never split their sprites
  drawChibiRaw(cc,p,o,key,t,ph,q);
  e={cv,res,BX,BT,bytes:cw*chh*4};
  CHIBI.cache.set(k,e);CHIBI.bytes+=e.bytes;
- while(CHIBI.bytes>CHIBI.budget&&CHIBI.cache.size>1){const fk=CHIBI.cache.keys().next().value;CHIBI.bytes-=CHIBI.cache.get(fk).bytes;CHIBI.cache.delete(fk)}
+ // GRO-44: evict a random entry from the older 3/4 instead of strictly the oldest. Pure LRU gets ~0 hits when a scene's
+ // looping sprite set is bigger than the budget (pool: 6 swimming mermaids); this keeps a share of every loop warm.
+ while(CHIBI.bytes>CHIBI.budget&&CHIBI.cache.size>1){let n=Math.floor(Math.random()*Math.max(1,Math.floor((CHIBI.cache.size-1)*0.75))),fk;for(const kk of CHIBI.cache.keys()){if(n--<=0){fk=kk;break}}if(fk===k)fk=CHIBI.cache.keys().next().value;CHIBI.bytes-=CHIBI.cache.get(fk).bytes;CHIBI.cache.delete(fk)}
  return e;
 }
 function drawChibiRaw(c,p,o,key,t,ph,q){
@@ -1815,7 +1821,7 @@ function fitSkirtPants(c,T,PZ,col){
 }
 // ===== mermaid tail, redrawn in the rig's style (rig space: feet at the origin, hips at y=-15, tail swims below the ground line) =====
 function chibiMermaidTail(c,p,t,ph,o){
- const s=petSuit(p),tc=tailCol(s.tail),tp=tailCol(s.top),wag=Math.sin((t||0)*3.2+(ph||0))*0.28,ol=shade(tc.c1,-0.42);
+ const s=petSuit(p),tc=tailCol(s.tail),tp=tailCol(s.top),wag=(typeof fq_mer==='function'?_cq(Math.sin(fq_mer(t,ph||0)),0.25):Math.sin((t||0)*3.2+(ph||0)))*0.28,ol=shade(tc.c1,-0.42);
  const N=22,Y0=-18,LEN=46,cx=u=>wag*15*u*u,wid=u=>6+13.2*Math.pow(1-u,0.85);
  const Lp=[],Rp=[];for(let i=0;i<=N;i++){const u=i/N;Lp.push([cx(u)-wid(u),Y0+u*LEN]);Rp.push([cx(u)+wid(u),Y0+u*LEN])}
  const body=()=>{c.beginPath();c.moveTo(Lp[0][0],Lp[0][1]);for(const q of Lp)c.lineTo(q[0],q[1]);for(let i=N;i>=0;i--)c.lineTo(Rp[i][0],Rp[i][1]);c.closePath()};
@@ -2342,11 +2348,12 @@ function worldSkyCols(){const na=nightAmt(),tw=twilightAmt();let top=mix('#5eb8f
 function drawWorldBackdrop(c,t){
  const na=nightAmt(),tw=twilightAmt(),[skyTop,skyBot]=worldSkyCols();
  const x0=Math.min(0,cam)-200,x1=Math.max(WORLD_W,cam+VW)+200,y0=Math.min(worldTop(),camY)-200,y1=Math.max(worldBot(),camY+viewH())+200;
+ const cvx0=cam-420,cvx1=cam+VW+420;   // GRO-44: visible x range (+margin) - skip offscreen stars, hills, grass, tufts
  const gk='wsky'+Math.round(na*20)+'-'+Math.round(tw*10);
  c.fillStyle=grad(gk,()=>{const g=cx.createLinearGradient(0,worldTop()-80,0,H);g.addColorStop(0,skyTop);g.addColorStop(0.55,mix(skyTop,skyBot,0.55));g.addColorStop(1,skyBot);return g});
- c.fillRect(x0,y0,x1-x0,y1-y0);
+ {const vx0=Math.max(x0,cam-40),vy0=Math.max(y0,camY-40);c.fillRect(vx0,vy0,Math.min(x1,cam+VW+40)-vx0,Math.min(y1,camY+viewH()+40)-vy0)}   // GRO-44: only the visible part (same gradient)
  // stars
- if(na>0.08){c.save();c.globalAlpha=Math.min(1,na*1.15);for(let k=0;k<90;k++){const sx=((k*137+41)%87)/87*(WORLD_W+400)-200,sy=worldTop()+((k*97+13)%83)/83*(H-worldTop()-80),r=1.6+(k%5)*0.7;star(c,sx,sy,r+Math.sin(t*2+k)*0.6,'#fff7c4')}c.restore()}
+ if(na>0.08){c.save();c.globalAlpha=Math.min(1,na*1.15);for(let k=0;k<90;k++){const sx=((k*137+41)%87)/87*(WORLD_W+400)-200,sy=worldTop()+((k*97+13)%83)/83*(H-worldTop()-80),r=1.6+(k%5)*0.7;if(sx<cvx0||sx>cvx1)continue;star(c,sx,sy,r+Math.sin(t*2+k)*0.6,'#fff7c4')}c.restore()}
  // sun
  if(na<0.92){const u=clamp(cycleT()/DAY_SEC,0,1),sx=HOUSE_X0+RW*2+(u-0.5)*RW*3.2,sy=floorBase(S.floors||1)-220-Math.sin(u*Math.PI)*200;c.save();c.globalAlpha=clamp(1-na*1.1,0,1);c.translate(sx,sy);for(let k=0;k<12;k++){c.rotate(TAU/12);RR(c,58,-5,22,10,5,mix('#ffe27a','#ff9a4a',tw))}c.restore();C(c,sx,sy,48,mix('#ffe066','#ff9e5a',tw*0.6),mix('#ffd23f','#e07030',tw),5)}
  // moon
@@ -2355,13 +2362,13 @@ function drawWorldBackdrop(c,t){
  c.save();c.globalAlpha=0.92-na*0.55;const c0=Math.floor((cam-200)/RW)-1,c1=Math.floor((cam+VW+200)/RW)+1;for(let i=c0;i<=c1;i++)clouds(c,i*RW,t*(1-na*0.4),2,worldTop()+180+((i*50)%70));c.restore();
  // distant hills along the ground-level horizon
  const h1=mix('#8fd99a','#2a4a4a',na*0.7),h2=mix('#6bc07a','#1a3050',na*0.75),h3=mix('#b8ecaa','#3a5a4a',na*0.55);
- for(let k=0;k<18;k++){const hx=-200+k*620+((k*17)%80),hy=430+((k*31)%70);E(c,hx,hy,340,130,0,k%2?h1:h2)}
+ for(let k=0;k<18;k++){const hx=-200+k*620+((k*17)%80),hy=430+((k*31)%70);if(hx+340<cvx0||hx-340>cvx1)continue;E(c,hx,hy,340,130,0,k%2?h1:h2)}
  E(c,RW*0.4,520,520,140,0,h3);E(c,RW*3.2,535,600,150,0,h2);E(c,RW*5.6,515,480,130,0,h3);
  // continuous ground under the whole world
  const gTop=WALL_BOT,gBot=worldBot();
  const grass=mix('#9de38f','#2f5a3a',na*0.55),grass2=mix('#8fd982','#244830',na*0.55),soil=mix('#c4a07a','#4a3420',na*0.45),deep=mix('#8a6a48','#2a1c10',na*0.5);
  c.fillStyle=grass;c.fillRect(x0,gTop,x1-x0,H-gTop+20);
- c.fillStyle=grass2;for(let i=x0;i<x1;i+=46)C(c,i+23,gTop+2,26,grass2);
+ c.fillStyle=grass2;for(let i=x0;i<x1;i+=46){if(i+49<cvx0||i-3>cvx1)continue;C(c,i+23,gTop+2,26,grass2)}
  // dirt / grass below the floors
  const bas=typeof hasBasement==='function'&&hasBasement();
  const hx0=typeof HOUSE_X0==='number'?HOUSE_X0:RW,hx1=typeof HOUSE_X1==='number'?HOUSE_X1:5*RW,by1=bas?floorBase(0)+H:H;
@@ -2374,10 +2381,10 @@ function drawWorldBackdrop(c,t){
  // sidewalk in front of the house
  const path=mix('#e8e0d0','#6a6458',na*0.4);
  RR(c,HOUSE_X0-80,H+6,HOUSE_X1-HOUSE_X0+160,36,8,path,mix('#cfc3ad','#4a463c',na*0.4),3);
- for(let k=HOUSE_X0-40;k<HOUSE_X1+40;k+=90){c.strokeStyle='rgba(160,150,140,.45)';c.lineWidth=2;c.beginPath();c.moveTo(k,H+8);c.lineTo(k,H+40);c.stroke()}
+ for(let k=HOUSE_X0-40;k<HOUSE_X1+40;k+=90){if(k<cvx0||k>cvx1)continue;c.strokeStyle='rgba(160,150,140,.45)';c.lineWidth=2;c.beginPath();c.moveTo(k,H+8);c.lineTo(k,H+40);c.stroke()}
  // tufts
  c.strokeStyle=shade(grass,-0.15);c.lineWidth=3;
- for(let i=0;i<40;i++){const gx=((i*233)%(WORLD_W+200))-100,gy=H+20+((i*71)%70);L(c,[gx-8,gy,gx-4,gy-14,gx,gy,gx+4,gy-16,gx+8,gy],shade(grass,-0.15),3)}
+ for(let i=0;i<40;i++){const gx=((i*233)%(WORLD_W+200))-100,gy=H+20+((i*71)%70);if(gx<cvx0||gx>cvx1)continue;L(c,[gx-8,gy,gx-4,gy-14,gx,gy,gx+4,gy-16,gx+8,gy],shade(grass,-0.15),3)}
 }
 function drawHouseExterior(c,t){
  const floors=S.floors||1,top=floorBase(floors),x0=HOUSE_X0,x1=HOUSE_X1,w=x1-x0,bot=H,na=nightAmt(),pad=36;
@@ -2388,7 +2395,7 @@ function drawHouseExterior(c,t){
  for(let y=top+26;y<bot;y+=28){c.beginPath();c.moveTo(x0-pad+8,y);c.lineTo(x1+pad-8,y);c.stroke()}
  const brick=mix('#d98b7a','#6a3b3b',na*0.22);
  RR(c,x0-pad-8,bot-8,w+pad*2+16,54,8,brick,'#b86a5c',5);
- for(let row=0;row<3;row++)for(let col=0;col<28;col++){const bx=x0-pad+col*86+(row%2)*40,by=bot+2+row*14;c.strokeStyle='rgba(255,230,220,.35)';c.lineWidth=2;c.strokeRect(bx,by,80,12)}
+ const cvx0=cam-120,cvx1=cam+VW+120;for(let row=0;row<3;row++)for(let col=0;col<28;col++){const bx=x0-pad+col*86+(row%2)*40,by=bot+2+row*14;if(bx+82<cvx0||bx-2>cvx1)continue;c.strokeStyle='rgba(255,230,220,.35)';c.lineWidth=2;c.strokeRect(bx,by,80,12)}
  for(let f=1;f<=floors;f++)RR(c,x0-pad,floorBase(f)+H-16,w+pad*2,22,0,mix('#e8c8b0','#a88470',na*0.2),'#d4a890',3);
  RR(c,x0-pad-12,top+2,28,bot-top+22,8,'#f3d2ba','#d4a888',4);
  RR(c,x1-16,top+2,28+pad,bot-top+22,8,'#f3d2ba','#d4a888',4);
@@ -2436,6 +2443,22 @@ let FIXED=OUTSIDE_FIXED.slice();
 const INC_SLOTS=[-115,0,115];
 const G={};// cached gradients
 function grad(key,fn){return G[key]||(G[key]=fn())}
+// GRO-44: static-art layer cache. draw(cc) runs once into an offscreen canvas with the same device transform (so the
+// same pixels) and is blitted each frame until sig, the transform or the canvas size changes. x,y,w,h = the layer's
+// area in the current user space (anything outside it is clipped). draw must not depend on time.
+const LAYERS=new Map();
+function layer(c,id,sig,x,y,w,h,draw){
+ const m=c.getTransform();if(m.b||m.c||LAYER_OFF){draw(c);return}
+ const cw=c.canvas.width,ch=c.canvas.height;
+ const x0=Math.max(0,Math.floor(m.a*x+m.e)),y0=Math.max(0,Math.floor(m.d*y+m.f)),x1=Math.min(cw,Math.ceil(m.a*(x+w)+m.e)),y1=Math.min(ch,Math.ceil(m.d*(y+h)+m.f));
+ if(x1<=x0||y1<=y0)return;
+ const key=sig+'|'+m.a+'|'+m.d+'|'+(m.e-x0)+'|'+(m.f-y0)+'|'+(x1-x0)+'|'+(y1-y0);
+ let e=LAYERS.get(id);
+ if(!e||e.key!==key){const lc=(e&&e.cv)||document.createElement('canvas');lc.width=x1-x0;lc.height=y1-y0;const cc=lc.getContext('2d');cc.setTransform(m.a,0,0,m.d,m.e-x0,m.f-y0);draw(cc);e={cv:lc,key};LAYERS.set(id,e);LAYER_STATS.builds++}
+ e.used=performance.now();c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(e.cv,x0,y0);c.restore();
+}
+var LAYER_OFF=/[?&]nolayers=1/.test(location.search);const LAYER_STATS={builds:0};
+function layerSweep(){const now=performance.now();for(const[k,e]of LAYERS)if(now-e.used>3000)LAYERS.delete(k)}   // free layers of scenes we left
 function clouds(c,ox,t,n,y0){for(let i=0;i<n;i++){const x=ox+((i*430+t*(8+i*3))%1500)-110,y=y0+((i*97)%90);c.globalAlpha=0.92;C(c,x,y,28,'#fff');C(c,x+32,y-14,34,'#fff');C(c,x+66,y,26,'#fff');RR(c,x-10,y,90,26,13,'#fff');c.globalAlpha=1}}
 function grassFloor(c,ox,col,col2){c.fillStyle=col;c.fillRect(ox,WALL_BOT,RW,H-WALL_BOT);c.fillStyle=col2;for(let i=0;i<RW;i+=46){C(c,ox+i+23,WALL_BOT+2,26,col2)}
  c.fillStyle=col;c.fillRect(ox,WALL_BOT+8,RW,H);for(let i=0;i<14;i++){const gx=ox+((i*233)%RW),gy=600+((i*71)%100);L(c,[gx-8,gy,gx-4,gy-14,gx,gy,gx+4,gy-16,gx+8,gy],shade(col,-0.15),3)}}
@@ -2906,10 +2929,11 @@ function initPet(p){ensureFav(p);if(!p.wear)p.wear={head:null,shirt:null,pants:n
 function makePet(sp,breedId){const br=(typeof BREEDS_BY!=='undefined'&&breedId&&BREEDS_BY[breedId])||(typeof rollSpeciesBreed==='function'&&rollSpeciesBreed(sp))||null;const used=new Set(PETS.map(p=>p.name));const nm=NAMES.filter(n=>!used.has(n));const id=br?br.id:null;const wear=br&&br.wear?Object.assign({head:null,shirt:null,pants:null,face:null},br.wear):undefined;return ensureFav({id:newId(),sp:br?br.sp:sp,breed:id,rarity:br?br.r:0,ears:br?br.sp:sp,col:br?br.col:SP[sp].col,name:pick(nm.length?nm:NAMES),stars:0,n:{food:80,clean:90,energy:85,fun:85},wear,x:0,y:FLOOR_TOP+60})}
 function hop(p,v){if(p.jump<=0.01){p.jv=v||380;p.jump=0.1}}
 // ---------- particles ----------
-function part(type,x,y,o){PARTS.push(Object.assign({type,x,y,vx:rand(-40,40),vy:rand(-160,-80),life:1.2,max:1.2,s:1,rot:rand(0,TAU),col:pick(RAINBOW)},o||{}))}
+const PART_CAP=240;   // GRO-44: hard cap on live particles (normal play stays far below it)
+function part(type,x,y,o){if(PARTS.length>=PART_CAP)return;PARTS.push(Object.assign({type,x,y,vx:rand(-40,40),vy:rand(-160,-80),life:1.2,max:1.2,s:1,rot:rand(0,TAU),col:pick(RAINBOW)},o||{}))}
 function burst(type,x,y,n,o){for(let i=0;i<n;i++)part(type,x,y,Object.assign({vx:rand(-260,260),vy:rand(-420,-100)},o||{}))}
 function floatText(x,y,s,col){PARTS.push({type:'text',x,y,vx:0,vy:-70,life:1.1,max:1.1,s:1,txt:s,col:col||'#ff8fb8'})}
-function updParts(dt){for(const q of PARTS){q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.type==='bubble'||q.type==='zzz'||q.type==='heart'||q.type==='note'){q.vx*=0.98;q.x+=Math.sin(q.life*6)*0.6}else if(q.type!=='text')q.vy+=500*dt;q.rot+=dt*3}PARTS=PARTS.filter(q=>q.life>0)}
+function updParts(dt){for(const q of PARTS){q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.type==='bubble'||q.type==='zzz'||q.type==='heart'||q.type==='note'){q.vx*=0.98;q.x+=Math.sin(q.life*6)*0.6}else if(q.type!=='text')q.vy+=500*dt;q.rot+=dt*3}let n=0;for(let i=0;i<PARTS.length;i++){const q=PARTS[i];if(q.life>0)PARTS[n++]=q}PARTS.length=n}   // GRO-44: compact in place, no new array per frame
 function drawParts(c,list){for(const q of list){const a=clamp(q.life/q.max*1.6,0,1),s=q.s*(q.type==='bubble'?1:0.6+0.4*a);c.globalAlpha=a;
  if(q.type==='heart')heart(c,q.x,q.y,14*s,'#ff6b8f','#fff');
  else if(q.type==='bubble'){C(c,q.x,q.y,10*s+4,'rgba(255,255,255,.55)','#9fd8ff',2.5);C(c,q.x-4*s,q.y-4*s,3*s,'#fff')}
@@ -8695,7 +8719,7 @@ function mapBlock(c,pl,top){
  c.restore();
 }
 function drawMapSky(c,t,xL,xR){
- const g=c.createLinearGradient(0,-400,0,MAP_TOP);g.addColorStop(0,'#7ec8f8');g.addColorStop(0.7,'#bfe8ff');g.addColorStop(1,'#e4f6ff');
+ const g=grad('mapSky',()=>{const g=cx.createLinearGradient(0,-400,0,MAP_TOP);g.addColorStop(0,'#7ec8f8');g.addColorStop(0.7,'#bfe8ff');g.addColorStop(1,'#e4f6ff');return g});
  c.fillStyle=g;c.fillRect(xL,-420,xR-xL,MAP_TOP+440);
  // smiling sun with sunglasses
  c.save();c.translate(258,74);c.rotate(t*0.15);for(let k=0;k<12;k++){c.rotate(TAU/12);RR(c,46,-5,20,10,5,'#ffe27a')}c.restore();
@@ -8704,9 +8728,10 @@ function drawMapSky(c,t,xL,xR){
  C(c,236,66,3,'rgba(255,255,255,.7)');C(c,266,66,3,'rgba(255,255,255,.7)');
  c.beginPath();c.arc(258,84,12,0.15*Math.PI,0.85*Math.PI);c.strokeStyle='#b5651d';c.lineWidth=3.5;c.lineCap='round';c.stroke();
  C(c,234,88,5,'rgba(255,143,184,.5)');C(c,282,88,5,'rgba(255,143,184,.5)');
- // pale city skyline
+ // pale city skyline (GRO-44: static, cached as a layer)
+ layer(c,'mapSkyline',xL+'|'+xR,xL-60,MAP_TOP-130,xR-xL+200,150,c=>{
  for(let i=0,x=xL-40;x<xR+40;i++){const w=40+((i*37)%44),h=34+((i*53)%70);RR(c,x,MAP_TOP-h,w,h+8,5,i%3===0?'#d4e3f6':'#c6d8f0');
-  c.fillStyle='rgba(255,255,255,.55)';for(let wy=MAP_TOP-h+10;wy<MAP_TOP-10;wy+=14)for(let wx=x+8;wx<x+w-8;wx+=12)c.fillRect(wx,wy,5,6);x+=w+6}
+  c.fillStyle='rgba(255,255,255,.55)';for(let wy=MAP_TOP-h+10;wy<MAP_TOP-10;wy+=14)for(let wx=x+8;wx<x+w-8;wx+=12)c.fillRect(wx,wy,5,6);x+=w+6}});c.fillStyle='rgba(255,255,255,.55)';
  // coaster arc on the horizon (GRO-41: the Carnival draws its own big ferris wheel)
  const fx=1205,fy=88,fr=60;if(0){
  L(c,[fx-36,MAP_TOP,fx,fy,fx+36,MAP_TOP],'#e6a9c9',6);
@@ -8719,7 +8744,8 @@ function drawMapSky(c,t,xL,xR){
  // clouds
  c.save();c.globalAlpha=0.95;clouds(c,xL-60,t*1.5,3,28);clouds(c,xL+520,t*1.1,2,46);c.restore();
 }
-function drawMapGround(c,t,xL,xR,yB){
+function drawMapGround(c,t,xL,xR,yB){layer(c,'mapGround',xL+'|'+xR+'|'+yB+'|'+MAP_CONN_BACK.join()+'|'+MAP_CONN_FRONT.join(),xL-200,MAP_TOP-60,xR-xL+400,yB+260,c=>drawMapGround0(c,t,xL,xR,yB));c.lineCap='butt';c.setLineDash([]);c.strokeStyle='#fff';c.lineWidth=4;c.fillStyle='rgba(255,255,255,.85)'}   // GRO-44: static ground + roads as a cached layer
+function drawMapGround0(c,t,xL,xR,yB){
  c.fillStyle='#9be07a';c.fillRect(xL,MAP_TOP-14,xR-xL,yB+60);
  for(let x=xL-60,i=0;x<xR+60;x+=170,i++)E(c,x,MAP_TOP-8,110,22,0,'#8fd870');
  c.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<14;i++){E(c,xL+((i*211)%Math.max(200,xR-xL)),470+((i*97)%220),60,16,0,'rgba(255,255,255,.1)')}
@@ -8739,13 +8765,13 @@ function drawMapPlace(c,pl,t){
  const pr=MAP&&MAP.press===pl.id,sh=MAP&&MAP.shake[pl.id]?Math.sin(MAP.t*40)*5*(MAP.shake[pl.id]/0.5):0;
  c.save();c.translate(sh,0);
  const top=pl.id==='beach'?'#ffe7a8':null;
- if(pl.row>=0)mapBlock(c,pl,top);
+ if(pl.row>=0){layer(c,'mapBlock_'+pl.id,pl.x+'|'+pl.y+'|'+pl.w+'|'+pl.h+'|'+top,pl.x-pl.w/2-12,pl.y-pl.h-12,pl.w+24,pl.h+44,c=>mapBlock(c,pl,top));c.fillStyle=top||'#8fd85e';c.strokeStyle=MAP_OL;c.lineWidth=4}   // GRO-44: cached
  const bx=pl.x,by=pl.row===-1?pl.y-30:pl.y-pl.h*0.38;
  c.save();{const k=MAP_ART*(pr?1.06:1);c.translate(bx,by);c.scale(k,k);c.translate(-bx,-by)}
  const fn=MAP_DRAW[pl.id];if(fn)fn(c,bx,by,t,pl);
  c.restore();
  const col={home:'#ff5c8a',pool:'#3aa0d8',school:'#d9703f',fashion:'#d9608f',carnival:'#ff5c8a',playground:'#a66cff',beach:'#e0a100',visit:'#ff8fb8',vet:'#2fa39a',waterpark:'#1f9fd8',zoo:'#2fa86a'}[pl.id];
- mlabel(c,(pl.locked?'🔒 ':'')+pl.name,pl.x,pl.row===-1?pl.y-4:pl.y-18,col,pr);
+ {const tx=(pl.locked?'🔒 ':'')+pl.name,ly=pl.row===-1?pl.y-4:pl.y-18;layer(c,'mapLabel_'+pl.id,tx+'|'+ly+'|'+col+'|'+pr+'|'+(document.fonts?document.fonts.status:''),pl.x-260,ly-30,520,64,c=>mlabel(c,tx,pl.x,ly,col,pr))}   // GRO-44: cached label
  c.restore();
 }
 const MAP_DRAW={
@@ -10324,7 +10350,7 @@ function cvFinish(win,coinsWin,coinsLose,txt,x,y){
  cvReward(n,x!=null?x:cvL().W*0.5,y!=null?y:300);
  S.carn=S.carn||{};S.carn.plays=Math.min(9999,(S.carn.plays||0)+1);if(win)S.carn.wins=Math.min(9999,(S.carn.wins||0)+1);save();
 }
-function cvConfetti(x,y,n,col){for(let i=0;i<n;i++)PARTS.push({type:'confetti',x,y,vx:rand(-300,300),vy:rand(-420,-80),life:1.3,max:1.3,s:1,rot:rand(0,TAU),col:col&&Math.random()<0.5?col:pick(['#ff6f9c','#ffd23f','#57b8ff','#7ed957','#b98cff','#ff9f43'])})}
+function cvConfetti(x,y,n,col){n=Math.min(n,Math.max(0,PART_CAP-PARTS.length));for(let i=0;i<n;i++)PARTS.push({type:'confetti',x,y,vx:rand(-300,300),vy:rand(-420,-80),life:1.3,max:1.3,s:1,rot:rand(0,TAU),col:col&&Math.random()<0.5?col:pick(['#ff6f9c','#ffd23f','#57b8ff','#7ed957','#b98cff','#ff9f43'])})}
 function drawCvConfetti(c){for(const q of PARTS){if(q.type!=='confetti')continue;const a=clamp(q.life/q.max*1.6,0,1);c.save();c.globalAlpha=a;c.translate(q.x,q.y);c.rotate(q.rot*2);c.fillStyle=q.col;c.fillRect(-5,-3,10,6);c.restore()}}
 // ----- the midway (hub) -----
 function cvBunting(c,x0,x1,y,sag,t,n){
@@ -11095,6 +11121,7 @@ function wpRideSfx(r,dt){const u=r.u,c0=Math.floor((u-dt)*4),c1=Math.floor(u*4);
 // ===== POV 1: Twisty Tube (pseudo-3D tube with curving walls rushing toward the camera) =====
 function wpTubeX(u){return 300*Math.sin(u/700)+130*Math.sin(u/330+1)}
 function wpTubeY(u){return 80*Math.sin(u/520+2)}
+const TWS_A0=Math.PI/6,TWS_A1=Math.asin(0.55);
 function drawWpTwisty(c,t,u){
  const W=wpL().W,TE=8.6;
  if(u>=TE+0.6){drawWpSplash(c,t,u-(TE+0.6),'twisty');return}
@@ -11102,15 +11129,20 @@ function drawWpTwisty(c,t,u){
  const d=12,X0=wpTubeX(s),Y0=wpTubeY(s),dX=(wpTubeX(s+d)-X0)/d,dY=(wpTubeY(s+d)-Y0)/d;
  const curv=(wpTubeX(s+260)-X0-dX*260)/260,roll=clamp(-curv*0.9,-0.4,0.4);
  c.save();c.translate(W/2,H/2);c.rotate(roll+Math.sin(t*9)*0.006);c.translate(-W/2,-H/2);
- c.fillStyle='#ff8fb8';c.fillRect(-W,-H,W*3,H*3);
  const N=64,step=26,base=Math.floor(s/step);
  let last=null;
+ // GRO-44: rings are drawn near-to-far, so everything before the last ring that covers the whole screen is hidden:
+ // start there (the screen's circle is rotation-proof). Same picture, far less overdraw.
+ const RS=Math.hypot(W/2,H/2)+4;let i0=1,cov=false;
+ for(let i=1;i<=N;i++){const z=(base+i)*step-s;if(z<4)continue;const k=430/(z+10),r=300*k;if(r>W*3)continue;const cx=W/2+(wpTubeX(s+z)-X0-dX*z)*k,cy=H*0.48+(wpTubeY(s+z)-Y0-dY*z)*k;if(Math.hypot(cx-W/2,cy-H/2)+RS<=r){i0=i;cov=true}}
+ if(!cov){c.fillStyle='#ff8fb8';c.fillRect(-W,-H,W*3,H*3)}
  for(let i=1;i<=N;i++){const z=(base+i)*step-s;if(z<4)continue;const k=430/(z+10),fog=clamp(z/(N*step),0,1);
   const cx=W/2+(wpTubeX(s+z)-X0-dX*z)*k,cy=H*0.48+(wpTubeY(s+z)-Y0-dY*z)*k,r=300*k;last={cx,cy,r,k,z};
-  if(r>W*3)continue;
+  if(r>W*3||i<i0)continue;
   const col=mixCol(Math.floor((base+i)/2)%2?'#ff7fb0':'#ffc1db','#fff2f8',fog*0.85);
   C(c,cx,cy,r,col);
-  c.save();c.beginPath();c.arc(cx,cy,r,0,TAU);c.clip();c.fillStyle=mixCol('#38b6f2','#e6f7ff',fog*0.85);c.fillRect(cx-r,cy+r*0.5,r*2,r*0.6);c.fillStyle='rgba(255,255,255,'+(0.35*(1-fog))+')';c.fillRect(cx-r,cy+r*0.5,r*2,r*0.05);c.restore();
+  {const a0=TWS_A0,a1=TWS_A1;c.beginPath();c.arc(cx,cy,r,a0,Math.PI-a0);c.closePath();c.fillStyle=mixCol('#38b6f2','#e6f7ff',fog*0.85);c.fill();   // GRO-44: water = circle segment below 0.5r as a path (was clip + rect: 2x the raster cost)
+   c.beginPath();c.arc(cx,cy,r,a0,a1);c.arc(cx,cy,r,Math.PI-a1,Math.PI-a0);c.closePath();c.fillStyle='rgba(255,255,255,'+(0.35*(1-fog))+')';c.fill()}
   if(i%8===0){c.save();c.globalAlpha=0.25*(1-fog);c.beginPath();c.arc(cx,cy,r*0.96,-2.4,-0.8);c.strokeStyle='#fff';c.lineWidth=Math.max(2,r*0.04);c.stroke();c.restore()}
  }
  // light at the end of the tube (grows at the exit)
@@ -11757,7 +11789,7 @@ function startGame(sp){if(!SLOT)slotEnsure();S.started=true;PETS=[];ENTS=[];PART
  cam=roomCam(3);camY=0;mode='world';setHud();updMute();if(typeof renderFloors==='function')renderFloors();setTimeout(()=>{if(mode==='world')toast(null,'Tap the egg to help it hatch!')},400);save()}
 function continueGame(){if(!SLOT)slotEnsure();if(load()){if(SIDX&&SIDX.muted!=null)S.muted=!!SIDX.muted;if(mode!=='trip')mode='world';setHud();updMute();shownCoins=-1}else if(LOAD_ERR)slotLoadFailed(SLOT);else newGame()}
 // ---------- update ----------
-let saveT=0;
+let saveT=0,HUD_K='';
 function updEnt(e,dt){if(e.kind==='egg')updEgg(e,dt);if(e.held||(e.kind==='egg'&&e.slot>=0))return;const d=IT[e.t];if(d.wall)return;const WB=5*RW;if(e.x>WB-40&&e.x<WB+40&&e.vx){if(e.vx>0){e.x=WB-40;e.vx=-Math.abs(e.vx)*0.5}else{e.x=WB+40;e.vx=Math.abs(e.vx)*0.5}}
  if(e.air){e.vy+=2200*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.t==='ball')e.rot+=e.vx*dt/32;if(e.x<30){e.x=30;e.vx=Math.abs(e.vx)*0.5}if(e.x>WORLD_W-30){e.x=WORLD_W-30;e.vx=-Math.abs(e.vx)*0.5}
   if(e.y>=e.rest&&e.vy>0){e.y=e.rest;const b=d.bounce||0.25;if(e.vy>320){e.vy=-e.vy*b;e.vx*=0.75;if(vis(e.x,e.y))e.t==='ball'?SFX.boing():SFX.land()}else{e.vy=0;e.air=false}}}
@@ -11777,16 +11809,22 @@ function updateWorld(dt){
  const r=clamp(Math.floor((cam+(VW-(typeof bmInsetW==='function'?bmInsetW():0))/2)/RW),0,LOCS.length-1);const vf=viewFloor();
  if(typeof lookingAtLockedBasement==='function'&&lookingAtLockedBasement()){const l=$('loc');if(l){l.classList.remove('show');l.textContent=''}}else if(r!==curRoom||vf!==curFloor){if(curRoom>=0||curFloor>=0)showLoc(r,vf)}
  curRoom=r;curFloor=vf
- $('dots').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===r));
+ // GRO-44: the HUD dots / arrows / floor buttons only change when the room, floor or button set changes (no per-frame DOM writes)
+ {const de=$('dots'),fe=$('floors'),hk=r+'|'+vf+'|'+(de?de.childElementCount:0)+'|'+(fe?fe.childElementCount:0)+'|'+(fe&&fe.firstChild?1:0);if(hk!==HUD_K||TIME%1<0.02){HUD_K=hk;
+ if(de)de.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===r));
  const lo=vf>1?1:0,hi=vf>1?4:LOCS.length-1;$('al').style.opacity=r<=lo?0.35:1;$('ar').style.opacity=r>=hi?0.35:1;
- if(typeof renderFloors==='function'){const el=$('floors');if(el)el.querySelectorAll('button[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===vf))}
+ if(typeof renderFloors==='function'){if(fe)fe.querySelectorAll('button[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===vf))}}}
  saveT+=dt;if(saveT>4){saveT=0;save()}}
 // ---------- loop ----------
-function resize(){const vh=typeof viewH==='function'?viewH():H,mid=cam+VW/2,midY=camY+vh/2;DPR=Math.min(window.devicePixelRatio||1,typeof DPR_CAP!=='undefined'?DPR_CAP:2);CW=Math.max(1,innerWidth);CH=Math.max(1,innerHeight);cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);if(typeof applyZoom==='function')applyZoom();else{SC=cv.height/H;VW=cv.width/SC}for(const k in G)delete G[k];if(CW>1)cam=mid-VW/2;camY=midY-(typeof viewH==='function'?viewH():H)/2;if(camTarget!=null)camTarget=roomCam(Math.floor((camTarget+VW/2)/RW));clampCam()}
+// GRO-44: cap the canvas backing store at ~2.4 M pixels (a 1280x800 @2x tablet renders at 1.53x: ~42% fewer pixels to fill each frame). ?hd=1 turns it off.
+const PIX_BUDGET=2.4e6,DPR_HD=/[?&]hd=1/.test(location.search);
+function resize(){const vh=typeof viewH==='function'?viewH():H,mid=cam+VW/2,midY=camY+vh/2;CW=Math.max(1,innerWidth);CH=Math.max(1,innerHeight);DPR=Math.min(window.devicePixelRatio||1,typeof DPR_CAP!=='undefined'?DPR_CAP:2);if(!DPR_HD)DPR=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(DPR,Math.sqrt(PIX_BUDGET/(CW*CH))));cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);if(typeof applyZoom==='function')applyZoom();else{SC=cv.height/H;VW=cv.width/SC}for(const k in G)delete G[k];if(CW>1)cam=mid-VW/2;camY=midY-(typeof viewH==='function'?viewH():H)/2;if(camTarget!=null)camTarget=roomCam(Math.floor((camTarget+VW/2)/RW));clampCam()}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
-let last=performance.now(),fpsA=60;
-function frame(now){const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;TIME+=dt;fpsA=lerp(fpsA,1/Math.max(dt,0.001),0.05);const c=cx;c.setTransform(1,0,0,1,0,0);
+let last=performance.now(),fpsA=60,rafRaw=performance.now(),rafI=16.7;
+// GRO-44: on 90/120 Hz screens draw every other vsync (~60 fps): same look, about half the CPU/GPU work and heat.
+function frame(now){const rawDt=now-rafRaw;rafRaw=now;if(rawDt>0&&rawDt<100)rafI+=(rawDt-rafI)*0.05;if(rafI<10.5&&now-last<12.5){requestAnimationFrame(frame);return}
+ if(typeof CHIBI!=='undefined'&&(++CHIBI.fid&127)===0&&typeof layerSweep==='function')layerSweep();const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;TIME+=dt;fpsA=lerp(fpsA,1/Math.max(dt,0.001),0.05);const c=cx;c.setTransform(1,0,0,1,0,0);
  try{if(mode==='world'){updateWorld(dt);drawWorld(c,TIME);if(typeof drawBMTop==='function')drawBMTop(c,TIME);drawFridgeView(c,TIME)}else if(mode==='trip'){updateTrip(dt);drawTrip(c,TIME)}else if(mode==='dress'){if(typeof updateWardrobe==='function')updateWardrobe(dt);if(typeof drawDress==='function')drawDress(c,TIME)}else if(mode==='mini'){updateMini(dt);drawMini(c,TIME)}else if(mode==='pick'){updParts(dt);drawPick(c,TIME,dt)}else drawTitle(c,TIME);
  for(const th of THUMBS)th.draw(TIME);updCoins();if(typeof updClock==='function')updClock()}catch(err){console.error(err)}
  requestAnimationFrame(frame)}
