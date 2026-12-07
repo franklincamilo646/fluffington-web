@@ -31,7 +31,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 #floors button.on{background:#ff8fb8;color:#fff;box-shadow:0 .15rem 0 #d9608f}
 #floors button.lock{opacity:.45}
 #floors button.buy{background:#7ed957;color:#fff}
-body.decor-mode #bDecor{background:#ffe0f0;box-shadow:0 .25rem 0 #d9608f}
+body.decor-mode #bBuild{background:#ffe0f0;box-shadow:0 .25rem 0 #d9608f}
 #goHome{left:calc(.7rem + env(safe-area-inset-left));bottom:calc(.9rem + env(safe-area-inset-bottom));z-index:8;font-weight:900;font-size:1.15rem;padding:.85rem 1.25rem;border-radius:2rem;border:none;background:#ff8fb8;color:#fff;box-shadow:0 .28rem 0 #d9608f,0 .4rem .8rem rgba(90,60,120,.18);min-height:44px;min-width:7.5rem;cursor:pointer}
 #goHome:active{transform:scale(.94)}
 .tripDests{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.4rem 0 .7rem}
@@ -498,8 +498,7 @@ body.bm #dots button:nth-child(1),body.bm #dots button:nth-child(6),body.bm #dot
  <button class="rb" id="bFull" title="Full screen"><svg viewBox="0 0 40 40"><g id="fsIn" stroke="#7ed957" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15V7h8M25 7h8v8M33 25v8h-8M15 33H7v-8"/></g><g id="fsOut" stroke="#7ed957" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M15 7v8H7M33 15h-8V7M25 33v-8h8M7 25h8v8"/></g></svg></button>
  <button class="rb" id="bMute" title="Sound"><svg viewBox="0 0 40 40"><path d="M8 15h6l8-7v24l-8-7H8z" fill="#8ad8ff" stroke="#4fb4e6" stroke-width="2" stroke-linejoin="round"/><g id="wv" stroke="#4fb4e6" stroke-width="3" fill="none" stroke-linecap="round"><path d="M27 14q4 6 0 12"/><path d="M31 10q7 10 0 20"/></g><path id="mx" d="M27 14l9 12M36 14l-9 12" stroke="#ff6b8f" stroke-width="3.5" stroke-linecap="round" style="display:none"/></svg></button>
  <button class="rb hid" id="bSet" title="Settings"><svg viewBox="0 0 40 40"><g transform="translate(20 20)" fill="#c79bff"><circle r="10"/><g id="teeth"></g></g><circle cx="20" cy="20" r="4.5" fill="#fff"/></svg></button>
- <button class="rb hid" id="bDecor" title="Decorate"><svg viewBox="0 0 40 40"><path d="M10 34l2-8 16-16 6 6-16 16z" fill="#ff8fb8" stroke="#d9608f" stroke-width="2" stroke-linejoin="round"/><path d="M26 8l6 6 3-3c2-2 2-5 0-7s-5-2-7 0z" fill="#7cc8ff" stroke="#4a95cc" stroke-width="2" stroke-linejoin="round"/><path d="M12 26l6 6" stroke="#d9608f" stroke-width="2"/></svg></button>
-<button class="rb hid" id="bBuild" title="Build rooms"><svg viewBox="0 0 40 40"><path d="M8 26l14-14 6 6-14 14H8v-6z" fill="#e0a100" stroke="#c98400" stroke-width="2" stroke-linejoin="round"/><path d="M20 10l4-4 6 6-4 4" fill="#ffc93c" stroke="#c98400" stroke-width="2" stroke-linejoin="round"/></svg></button>
+ <button class="rb hid" id="bBuild" title="Build &amp; decorate"><svg viewBox="0 0 40 40"><path d="M6 19L19 7l13 12" fill="#ffc93c" stroke="#c98400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="9" y="19" width="20" height="14" rx="2.5" fill="#ffe3ef" stroke="#d9608f" stroke-width="2.2" stroke-linejoin="round"/><rect x="16" y="24" width="6" height="9" rx="1.5" fill="#7cc8ff" stroke="#4a95cc" stroke-width="1.8"/><path d="M24 36l1.5-5.5L35 21l4 4-9.5 9.5z" fill="#ff8fb8" stroke="#d9608f" stroke-width="2" stroke-linejoin="round"/><path d="M33.5 19.5l2-2c1.3-1.3 3.4-1.3 4.5 0s.9 3.1-.5 4.5l-2 2" fill="#7cc8ff" stroke="#4a95cc" stroke-width="2" stroke-linejoin="round"/></svg></button>
 </div>
 <div id="zoomBtns" class="hud hid"><button class="rb" id="zIn" title="Zoom in">+</button><button class="rb" id="zOut" title="Zoom out">−</button></div>
 <button class="arrow hid" id="al"><svg viewBox="0 0 40 40"><path d="M25 8 L12 20 L25 32" stroke="#ff8fb8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -2378,7 +2377,7 @@ function pickHotelPet(baby,onPicked){
 function pickHotelToKeep(baby,place){pickHotelPet(baby,place)}
 
 // ---------- world ----------
-const LOCS=[{id:'yard',name:'Backyard',col:'#8ee08a'},{id:'living',name:'Living Room',col:'#ff9fbf'},{id:'kitchen',name:'Kitchen',col:'#7ed9a8'},{id:'nursery',name:'Nursery',col:'#b79bff'},{id:'bath',name:'Bathroom',col:'#7cc8ff'},{id:'shop',name:'Pet Shop',col:'#ffc93c'},{id:'arcade',name:'Game Park',col:'#ff8f6b'}];
+const LOCS=[{id:'yard',name:'Backyard',col:'#8ee08a'},{id:'living',name:'Living Room',col:'#ff9fbf'},{id:'kitchen',name:'Kitchen',col:'#7ed9a8'},{id:'nursery',name:'Nursery',col:'#b79bff'},{id:'bath',name:'Bathroom',col:'#7cc8ff'},{id:'arcade',name:'Game Park',col:'#ff8f6b'}];
 const WORLD_W=RW*LOCS.length;
 
 const CYCLE_SEC=12*60,DAY_SEC=8*60,NIGHT_SEC=4*60,DUSK_SEC=50,DAWN_SEC=50,SKY_PAD=520,GROUND_EXT=500;
@@ -2470,18 +2469,13 @@ const OUTSIDE_FIXED=[
  {id:'f_doghouse',t:'doghouse',x:0*RW+860,y:615,st:'sleep',w:240,h:230},
  {id:'f_hotel',t:'hotel',x:0*RW+300,y:615,w:230,h:270,tap:'hotel'},
  {id:'f_car',t:'car',x:0*RW+1160,y:655,w:260,h:200,tap:'trip'},
- {id:'z_eggs',t:'zone',x:5*RW+335,y:500,w:340,h:330,tap:'shop',tab:'pets'},
- {id:'z_counter',t:'zone',x:5*RW+705,y:575,w:320,h:330,tap:'shop',tab:'pets'},
- {id:'z_food',t:'zone',x:5*RW+1060,y:420,w:310,h:240,tap:'shop',tab:'food'},
- {id:'z_toys',t:'zone',x:5*RW+960,y:650,w:150,h:170,tap:'shop',tab:'toys'},
- {id:'z_home',t:'zone',x:5*RW+1130,y:660,w:170,h:200,tap:'shop',tab:'home'},
- {id:'g_catch',t:'booth',x:6*RW+130,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'catch',col:'#ff8fb8'},
- {id:'g_memory',t:'booth',x:6*RW+300,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'memory',col:'#7cc8ff'},
- {id:'g_math',t:'booth',x:6*RW+470,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'math',col:'#7ed957'},
- {id:'g_letters',t:'booth',x:6*RW+640,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'letters',col:'#ffd23f'},
- {id:'g_bake',t:'booth',x:6*RW+810,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'bake',col:'#ffb07a'},
- {id:'g_times',t:'booth',x:6*RW+980,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'times',col:'#c79bff'},
- {id:'g_jump',t:'booth',x:6*RW+1150,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'jump',col:'#ff9fd0'}
+ {id:'g_catch',t:'booth',x:5*RW+130,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'catch',col:'#ff8fb8'},
+ {id:'g_memory',t:'booth',x:5*RW+300,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'memory',col:'#7cc8ff'},
+ {id:'g_math',t:'booth',x:5*RW+470,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'math',col:'#7ed957'},
+ {id:'g_letters',t:'booth',x:5*RW+640,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'letters',col:'#ffd23f'},
+ {id:'g_bake',t:'booth',x:5*RW+810,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'bake',col:'#ffb07a'},
+ {id:'g_times',t:'booth',x:5*RW+980,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'times',col:'#c79bff'},
+ {id:'g_jump',t:'booth',x:5*RW+1150,y:640,w:156,h:290,s:0.76,tap:'mini',mg:'jump',col:'#ff9fd0'}
 ];
 OUTSIDE_FIXED.forEach(f=>{f.fixed=1;f.kind='fixed'});
 let FIXED=OUTSIDE_FIXED.slice();
@@ -2568,8 +2562,7 @@ function drawRoom(c,i,t,f,typ){if(f==null)f=1;typ=typ||(typeof slotType==='funct
   RR(c,ox+90,180,16,260,6,'#e8c48f','#b88a4f',3);if(typeof drawItem==='function')drawItem(c,'plant',ox+130,182,0.45,t,{noShadow:1});
   star(c,ox+700,160,14,'#ffd23f','#e0a100');star(c,ox+760,200,10,'#ff8fb8','#d9608f');heart(c,ox+200,160,14,'#ffb3cf','#d9608f')}
  else if(isHouse(i)){c.restore();drawEmptySlot(c,i,t,f);return}
- else if(i===5)drawShop(c,ox,t);
- else if(i===6)drawPark(c,ox,t);
+ else if(i===5)drawPark(c,ox,t);   // GRO-48: the Pet Shop room left the house; the Game Park is room 5 now
  // attic interior slope
  if(isHouse(i)&&f===3&&typ){c.beginPath();c.moveTo(ox,WALL_TOP);c.lineTo(ox+RW,WALL_TOP);c.lineTo(ox+RW,WALL_TOP+100);c.lineTo(ox+RW/2,WALL_TOP-10);c.lineTo(ox,WALL_TOP+100);c.closePath();P(c,'#f7c8c8','#e8a0a0',3)}
  if(isHouse(i)&&f===0&&typ){c.fillStyle='#efe6dc';c.fillRect(ox,0,RW,WALL_TOP+10);for(let k=0;k<4;k++)RR(c,ox+80+k*320,WALL_TOP,14,WALL_BOT-WALL_TOP,4,'#e8dcc8','#cfc0b0',3);RR(c,ox,H-22,RW,26,0,'#e6d8c8','#c4b4a4',3)}
@@ -2587,32 +2580,6 @@ function drawHouseShell(c,i0,i1,t,f){// roof + dividers
   else if(b===1){RR(c,bx-26,20,52,270,10,'#fff1e3','#e8cdb8',4);RR(c,bx-34,10,68,30,12,'#e46a72');RR(c,bx-36,280,72,20,8,'#ffe1c6','#e8cdb8',3);RR(c,bx-30,WALL_BOT-8,60,14,6,'#ffe1c6')}
   else{RR(c,bx-20,WALL_TOP,40,230,6,'#fff6ec','#e8d6c6',3);c.beginPath();c.moveTo(bx-20,288);c.lineTo(bx+20,288);c.strokeStyle='#e8d6c6';c.lineWidth=3;c.stroke();RR(c,bx-28,280,56,18,8,'#ffe1c6','#e8cdb8',3);RR(c,bx-28,WALL_BOT-8,56,14,6,'#ffe1c6')}}
  c.restore()}
-function drawShop(c,ox,t){c.fillStyle='#f3e3ee';c.fillRect(ox,WALL_BOT,RW,H-WALL_BOT);c.fillStyle='#e8d3e3';for(let k=0;k<RW;k+=80)c.fillRect(ox+k,WALL_BOT,4,H);RR(c,ox,WALL_BOT-6,RW,14,6,'#fff','#d9c3d6',2);
- L(c,[ox+50,560,ox+50,250],'#7d6bc2',10);E(c,ox+50,245,26,18,0,'#fff7c4','#7d6bc2',5);
- const up=S.upgraded,bl=ox+120,br=ox+1250;
- RR(c,bl,110,br-bl,440,20,up?'#fff3fb':'#fff7ea','#e8cdb8',6);
- c.save();rrp(c,bl+20,180,br-bl-40,370,12);c.clip();patternFill(c,bl+20,180,br-bl-40,370,up?{c1:'#ffeaf4',c2:'#fff7c4',pat:'stars'}:{c1:'#fff1dc',c2:'#ffe6c4',pat:'dots'});c.restore();
- // awning
- const aw=up?RAINBOW:['#ff8fb8','#fff'];for(let k=0;k<22;k++){const ax=bl-10+k*((br-bl+20)/22),w=(br-bl+20)/22;c.beginPath();c.moveTo(ax,120);c.lineTo(ax+w,120);c.lineTo(ax+w,160);c.arc(ax+w/2,160,w/2,0,Math.PI);c.closePath();P(c,aw[k%aw.length],'#e58bb0',2)}
- RR(c,ox+490,40,320,80,40,up?'#ffd23f':'#ff8fb8','#fff',8);T(c,'PET SHOP',ox+650,82,46,'#fff',up?'#e0a100':'#d9608f');
- heart(c,ox+460,80,22,'#ff6b8f','#fff');heart(c,ox+840,80,22,'#ff6b8f','#fff');
- if(up){for(let k=0;k<24;k++){const lx=bl+30+k*46,ly=200+Math.sin(k*0.9)*12;C(c,lx,ly,8,RAINBOW[k%6]);c.globalAlpha=0.3+0.3*Math.sin(t*4+k);C(c,lx,ly,15,RAINBOW[k%6]);c.globalAlpha=1}star(c,ox+430,40,18,'#ffd23f','#fff',t);star(c,ox+870,40,18,'#ffd23f','#fff',-t)}
- // egg shelf
- for(let r=0;r<2;r++){const sy=330+r*150;RR(c,ox+170,sy,330,18,8,'#e8c48f','#b88a4f',3);
-  const ids=['common','uncommon','rare','legendary'];ids.forEach((s,k)=>{const ex=ox+210+k*90;drawEgg(c,s,ex,sy,0.62,t,{noShadow:1,wob:Math.sin(t*1.5+k*2)>0.92?0.5:0})})}
- // shopkeeper behind counter
- drawPet(c,{id:7,sp:'bunny',col:'#fff2f8'},ox+710,520,1.25,{t,happy:Math.sin(t*0.7)>0.6,blink:(t%4)<0.15});
- c.save();c.translate(ox+710,520);c.scale(1.25,1.25);L(c,[-20,-140,0,-130,20,-140,0,-150],'#d9608f',3,true,'#ff8fb8');C(c,0,-140,5,'#fff');c.restore();
- RR(c,ox+560,440,300,140,14,'#ff9fbf','#d9608f',5);RR(c,ox+548,428,324,26,12,'#fff','#e8cdb8',4);for(let k=0;k<5;k++)heart(c,ox+600+k*55,510,12,'#ffd3e3');
- RR(c,ox+760,380,80,52,10,'#7cc8ff','#4a95cc',4);RR(c,ox+772,390,56,18,4,'#d9f4ff');T(c,String(S.coins|0),ox+800,400,14,'#4a95cc');
- // food shelf
- for(let r=0;r<2;r++){const sy=320+r*110;RR(c,ox+910,sy,300,16,8,'#e8c48f','#b88a4f',3);const its=r?['cookie','cake','milk']:['apple','fish','carrot'];its.forEach((s,k)=>drawItem(c,s,ox+960+k*100,sy,0.75,t,{noShadow:1}))}
- // toy bin & home stage
- RR(c,ox+900,560,120,90,16,'#7cc8ff','#4a95cc',4);drawItem(c,'ball',ox+930,575,0.6,t,{noShadow:1,rot:t*0.3});drawItem(c,'teddy',ox+985,570,0.6,t,{noShadow:1});RR(c,ox+895,560,130,40,14,'#a8dcff','#4a95cc',4);
- RR(c,ox+1050,620,170,40,12,'#c79bff','#8f66c9',4);drawItem(c,'lamp',ox+1180,622,0.55,t,{noShadow:1,on:true});drawItem(c,'plant',ox+1090,622,0.55,t,{noShadow:1});
- // welcome mat + door frame
- E(c,ox+705,660,120,20,0,'#ffd3e3','#e58bb0',3);
-}
 function drawPark(c,ox,t){const wx=ox+640,wy=250;c.save();c.translate(wx,wy);for(let k=0;k<10;k++){const a=k/10*TAU+t*0.25;L(c,[0,0,Math.cos(a)*190,Math.sin(a)*190],'#fff',4)}C(c,0,0,190,null,'#fff',8);C(c,0,0,150,null,'rgba(255,255,255,.6)',3);for(let k=0;k<10;k++){const a=k/10*TAU+t*0.25;const px=Math.cos(a)*190,py=Math.sin(a)*190;RR(c,px-22,py,44,34,12,RAINBOW[k%6],shade(RAINBOW[k%6],-0.3),3)}C(c,0,0,22,'#ffd23f','#e0a100',4);c.restore();L(c,[wx,wy,wx-110,WALL_BOT],'#fff',10);L(c,[wx,wy,wx+110,WALL_BOT],'#fff',10);
  grassFloor(c,ox,'#a6e89a','#97dd8b');c.fillStyle='#f6e2c3';c.beginPath();c.ellipse(ox+640,650,640,50,0,0,TAU);c.fill();
  c.beginPath();for(let k=0;k<=RW;k+=10)c.lineTo(ox+k,90+Math.sin(k/RW*Math.PI)*60);c.strokeStyle='#9b7bb0';c.lineWidth=2;c.stroke();for(let k=0;k<20;k++){const lx=ox+30+k*64,ly=90+Math.sin((30+k*64)/RW*Math.PI)*60+10;c.globalAlpha=0.6+0.4*Math.sin(t*5+k*1.3);C(c,lx,ly,8,RAINBOW[k%6]);c.globalAlpha=1}
@@ -2953,7 +2920,7 @@ function drawHouseCeilings(c,i0,i1,f){
 }
 // ---------- state ----------
 const LEGACY_KEY='petHouseSave_TEST_v1';let KEY='fluffTestSlot_1'; // TEST BUILD: KEY = active player's slot (see 5h_slots.js); legacy test save migrates into Slot 1, never touches the real game's keys
-function defaultState(){return{v:7,bowl:4,inv:{},started:false,coins:60,grade:null,muted:S0muted(),upgraded:false,wall:{},floor:{},fixStyle:{},tvOn:false,nextId:1,cam:RW*3,camY:0,zoom:1,games:0,hatched:0,floors:1,slots:defaultSlots(),stairs:[],freeRooms:[0,0,0,0],basement:false,baseSlots:[null,null,null,null],magicDust:0,starDust:0,hotel:[],cycleEpoch:Date.now(),timesBonus:{}}}
+function defaultState(){return{v:7,petshopMoved:1,bowl:4,inv:{},started:false,coins:60,grade:null,muted:S0muted(),upgraded:false,wall:{},floor:{},fixStyle:{},tvOn:false,nextId:1,cam:RW*3,camY:0,zoom:1,games:0,hatched:0,floors:1,slots:defaultSlots(),stairs:[],freeRooms:[0,0,0,0],basement:false,baseSlots:[null,null,null,null],magicDust:0,starDust:0,hotel:[],cycleEpoch:Date.now(),timesBonus:{}}}
 const MAXP=()=>maxPets();
 function S0muted(){try{return!!(window.S&&S.muted)}catch(e){return false}}
 var S=defaultState();
@@ -3250,7 +3217,7 @@ const ICON={
  again:'<svg viewBox="0 0 40 40"><path d="M30 14A12 12 0 1 0 32 24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 12h8V4" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  find:'<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" stroke="#fff" stroke-width="5" fill="none"/><path d="M25 25l9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'
 };
-const LOC_ICON=['<path d="M20 6l10 14h-6l8 10H8l8-10h-6z" fill="#fff"/>','<rect x="6" y="18" width="28" height="12" rx="5" fill="#fff"/><rect x="9" y="11" width="22" height="10" rx="4" fill="#fff"/>','<path d="M12 6v12M8 6v8q0 4 4 4t4-4V6M27 6q-5 4-4 14v14M27 6v28" stroke="#fff" stroke-width="3" fill="none"/>','<path d="M27 8a12 12 0 1 0 6 18A10 10 0 0 1 27 8z" fill="#fff"/>','<circle cx="20" cy="22" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="#fff"/><circle cx="28" cy="10" r="3" fill="#fff"/>','<path d="M20 33C6 23 6 13 13 10c3-1 6 1 7 4 1-3 4-5 7-4 7 3 7 13-7 23z" fill="#fff"/>','<path d="M20 5l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#fff"/>'];
+const LOC_ICON=['<path d="M20 6l10 14h-6l8 10H8l8-10h-6z" fill="#fff"/>','<rect x="6" y="18" width="28" height="12" rx="5" fill="#fff"/><rect x="9" y="11" width="22" height="10" rx="4" fill="#fff"/>','<path d="M12 6v12M8 6v8q0 4 4 4t4-4V6M27 6q-5 4-4 14v14M27 6v28" stroke="#fff" stroke-width="3" fill="none"/>','<path d="M27 8a12 12 0 1 0 6 18A10 10 0 0 1 27 8z" fill="#fff"/>','<circle cx="20" cy="22" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="#fff"/><circle cx="28" cy="10" r="3" fill="#fff"/>','<path d="M20 5l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#fff"/>'];
 // gear teeth
 (()=>{let g='';for(let i=0;i<8;i++)g+=`<rect x="-3.5" y="-15" width="7" height="8" rx="2" transform="rotate(${i*45})"/>`;$('teeth').innerHTML=g})();
 function buildDots(){$('dots').innerHTML=LOCS.map((l,i)=>`<button data-i="${i}" style="background:${l.col}" title="${l.name}"><svg viewBox="0 0 40 40">${LOC_ICON[i]}</svg></button>`).join('');$('dots').querySelectorAll('button').forEach(b=>b.onclick=()=>{ac();SFX.whoosh();const i=+b.dataset.i;focusRoom(i,isHouse(i)?viewFloor():1)})}
@@ -3299,19 +3266,19 @@ function hatchDialog(baby,place){openModal(card=>{card.appendChild(el('h2',null,
  card.appendChild(k);if(full)card.appendChild(el('div','sub','House is full ('+maxPets()+' pets). Send a pet to the Pet Hotel to make room!'))},()=>{if(homePets().length<maxPets())place()},true)}
 function esc(s){return String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
 // shop
-const SHOP_TABS={pets:['egg_common','egg_uncommon','egg_rare','egg_legendary','upgrade'],food:['apple','carrot','milk','cookie','fish','cake','strawberries','grapes','blueberries','gumdrops','donuts','cupcakes','pumpkinpie','icecream','popsicle','froyo'],toys:['ball','yarn','duckie','teddy','ballpit'],home:['petbed','rug','plant','lamp','cushion','toybox','cattree','pool','picture','balloons','wp1','wp2','wp3','wp4','wp5','wp6']};
+const SHOP_TABS={pets:['egg_common','egg_uncommon','egg_rare','egg_legendary','upgrade'],toys:['ball','yarn','duckie','teddy','ballpit']};   // GRO-48: the Pet Shop (a World Map trip now) sells ONLY eggs and pet toys; food = Supermarket, furniture / wallpaper = Building Mode
 let shopTab='pets';
-function openShop(tab){shopTab=tab||shopTab;SFX.pop();openModal(card=>{card.appendChild(el('h2',null,'Pet Shop'));const tabs=el('div','tabs');for(const k of['pets','food','toys','home']){const b=el('button','tab'+(k===shopTab?' on':''),ICON[k]+' '+({pets:'Eggs',food:'Food',toys:'Toys',home:'Home'}[k]));b.dataset.tab=k;b.onclick=()=>{shopTab=k;SFX.tap();openShop(k)};tabs.appendChild(b)}card.appendChild(tabs);
+function openShop(tab){shopTab=tab||shopTab;if(!SHOP_TABS[shopTab])shopTab='pets';SFX.pop();openModal(card=>{card.appendChild(el('h2',null,'Pet Shop'));const tabs=el('div','tabs');for(const k of['pets','toys']){const b=el('button','tab'+(k===shopTab?' on':''),ICON[k]+' '+({pets:'Eggs',toys:'Toys'}[k]));b.dataset.tab=k;b.onclick=()=>{shopTab=k;SFX.tap();openShop(k)};tabs.appendChild(b)}card.appendChild(tabs);
  const g=el('div','grid');for(const t of SHOP_TABS[shopTab]){const d=IT[t];const b=el('button','item');b.dataset.item=t;const locked=d.rare&&!S.upgraded,owned=d.k==='upgrade'&&S.upgraded;if(locked)b.classList.add('lock');else if(!owned&&S.coins<d.price)b.classList.add('no');b.appendChild(itemThumb(t));b.appendChild(el('div','nm',esc(d.name)));b.appendChild(el('div','price',owned?'Done!':(d.dust?d.dust+' ★  /  ':'')+COIN_SVG+d.price));if(d.rare)b.appendChild(el('span','badge',locked?'Glow-Up':'Rare'));if(d.k==='egg'&&d.tier!=null)b.appendChild(el('span','badge',RARITY_NAME[d.tier]));else if(d.k==='egg'&&d.sp==='mystery')b.appendChild(el('span','badge','?'));if(d.store==='freezer')b.appendChild(el('span','badge','Frozen'));b.onclick=()=>buy(t,b);g.appendChild(b)}card.appendChild(g)})}
 function buy(t,btn){const d=IT[t];if(d.k==='upgrade'&&S.upgraded){SFX.nope();return}if(d.rare&&!S.upgraded){SFX.nope();toast(itemThumb('upgrade',40),'Buy the Shop Glow-Up to unlock rare eggs!');return}
  const canCoin=S.coins>=d.price,canDust=d.dust>0&&(S.starDust||0)>=d.dust;
  if(!canCoin&&!canDust){SFX.wrong();if(d.dust)toast(null,'Need '+d.price+' coins or '+d.dust+' Star Dust!');else toast(null,'Not enough coins - play games in the Game Park!',6);shakeCoins();return}
  const useDust=canDust&&(!canCoin||d.dust>0&&d.tier>=2);
  if(useDust){S.starDust-=d.dust;if(typeof updDust==='function')updDust()}else S.coins-=d.price;
- SFX.buy();if(btn){btn.style.transform='scale(1.15)';setTimeout(()=>btn.style.transform='',150)}const r=deliver(t);save();updCoins();
+ SFX.buy();if(btn){btn.style.transform='scale(1.15)';setTimeout(()=>btn.style.transform='',150)}const r=deliver(t);if(typeof psOnBuy==='function')psOnBuy(t);save();updCoins();
  setTimeout(()=>{if(modalOpen()&&$('modal').querySelector('.grid'))openShop(shopTab)},10);return r}
 function deliver(t){const d=IT[t];
- if(d.k==='upgrade'){S.upgraded=true;SFX.magic();burst('star',5*RW+650,200,30);toast(itemThumb('upgrade',40),'The shop is sparkly! Mythical friends can now appear in Rare and Legendary eggs!');return}
+ if(d.k==='upgrade'){S.upgraded=true;SFX.magic();if(typeof psBurst==='function'&&typeof PS!=='undefined'&&PS)psBurst();else burst('star',cam+VW/2,200,30);toast(itemThumb('upgrade',40),'The shop is sparkly! Mythical friends can now appear in Rare and Legendary eggs!');return}
  if(d.k==='egg'){const lock=d.sp&&d.sp!=='mystery'?d.sp:null;let roll;if(typeof rollEggContents==='function'){if(lock)roll=rollEggContents(0,lock);else if(d.tier!=null)roll=rollEggContents(d.tier);else roll=rollEggContents(Math.random()<0.65?0:1)}else roll={sp:lock||'puppy',breed:null,rarity:d.tier||0,tier:d.tier||0};const typ=t;const sl=freeSlot();const f=sl?sl.f:(INC()||{x:3*RW+700,y:worldY(1,FLOOR_TOP)});const look=d.tier!=null?RARITY[d.tier]:(d.sp==='mystery'?'mystery':roll.sp);const e=spawnEnt(typ,sl?f.x+INC_SLOTS[sl.slot]:3*RW+rand(450,700),sl?f.y-84:worldY(viewFloor(),300),{sp:roll.sp,look,slot:sl?sl.slot:-1,incId:sl?f.id:null,prog:0,breed:roll.breed,rarity:roll.rarity,tier:roll.tier,peeked:false});if(typeof applyEggRoll==='function'){applyEggRoll(e,roll);e.peeked=false;e.look=look}toast(itemThumb(t,40),sl?'Your egg is warming in the Nursery!':'Egg sent to the Nursery - put it in the incubator!',3);return e}
  if(d.k==='food'){addInv(t);toast(itemThumb(t,40),'Put in the '+(d.store==='freezer'?'freezer':'fridge')+'! Tap the fridge in the Kitchen.',2);return}
  const room=d.k==='food'?2:d.k==='toy'?1:(d.room!=null?d.room:1);const ff=isHouse(room)?(slotType(viewFloor(),room-1)?viewFloor():1):1;const x=room*RW+rand(520,1100);
@@ -3406,7 +3373,7 @@ function drawFridgeView(c,t){if(!FR.open)return;const a=FR.a,e=a<1?1-Math.pow(1-
   const cells=frCells(k),rows=Math.ceil(cells.length/2);for(let r=0;r<rows;r++){const sy=s.y+10+r*L.rowH[k]+L.rowH[k]-24-FR.scroll[k];RR(c,s.x+16,sy,s.w-32,12,6,st.shelf,'#fff',2)}
   for(const cl of cells){if(cl.y<s.y-20||cl.y-130>s.y+s.h)continue;const d=IT[cl.t];const k2=Math.min(1,110/Math.max(d.w,d.h));const bob=Math.sin(t*2+cl.x)*2;drawItem(c,cl.t,cl.x,cl.y+bob,k2,t,{noShadow:1});
    const n=S.inv[cl.t];RR(c,cl.x+30,cl.y-118,52,32,16,'#ff8fb8','#fff',3);T(c,'x'+n,cl.x+56,cl.y-102,20,'#fff')}
-  if(!cells.length)T(c,k==='freezer'?'Buy frozen treats at the Pet Shop!':'Buy food at the Pet Shop!',s.x+s.w/2,s.y+s.h/2,22,'#9fb8cc');
+  if(!cells.length)T(c,k==='freezer'?'Get frozen treats at the Supermarket!':'Get food at the Supermarket!',s.x+s.w/2,s.y+s.h/2,22,'#9fb8cc');
   const ch=frContentH(k);if(ch>s.h){const bh=s.h*s.h/ch,by=s.y+(s.h-bh)*(FR.scroll[k]/(ch-s.h));RR(c,s.x+s.w-12,by+4,7,bh-8,4,'rgba(108,182,230,.6)')}
   if(k==='freezer'&&FR.fa>0.3){RR(c,s.x+s.w/2-60,s.y+4,120,22,11,'rgba(255,255,255,.85)');T(c,'Freezer ▲',s.x+s.w/2,s.y+15,14,'#6cb6e6')}
   c.restore();
@@ -3561,7 +3528,7 @@ function drawBuildOverlay(c,t,i0,i1,f0,f1){
  c.restore();
 }
 
-const _bBuild=$('bBuild');if(_bBuild)_bBuild.onclick=()=>{ac();toggleBuild()};
+const _bBuild=$('bBuild');if(_bBuild)_bBuild.onclick=()=>{ac();if(DECOR&&!BUILD&&typeof toggleDecor==='function')toggleDecor();else toggleBuild()};   // GRO-48: the ONE edit button: opens the shared Building Mode menu (house / rooms categories reach both build and decorate); a second tap closes it
 // ---------- decorate mode, paints, floors, furniture styles ----------
 const PAINTS=[
  {id:'blush',name:'Blush',c1:'#ffdbe6',c2:'#ffc9da',pat:'stripes',price:0},
@@ -4179,7 +4146,7 @@ function bmSync(){const on=(BUILD||DECOR)&&mode==='world';if(on&&!BM.on)bmEnter(
 function bmFlags(build){
  BUILD=!!build;DECOR=!build;if(!BUILD){BUILDSEL=null;if(ptr)ptr.stair=null}if(!DECOR)DECORSEL=null;
  document.body.classList.toggle('build-mode',BUILD);document.body.classList.toggle('decor-mode',DECOR);
- const a=$('bBuild');if(a)a.classList.toggle('on',BUILD);const b=$('bDecor');if(b)b.classList.toggle('on',DECOR);
+ const a=$('bBuild');if(a)a.classList.toggle('on',BUILD||DECOR);
 }
 function bmSetCat(id){const C_=BM_CAT[id];if(!C_)return;BM.cat=id;BM.sel=(C_.mode==='decor')?BM.sel:null;bmFlags(C_.mode==='build');if(BM.collapsed){BM.collapsed=false;bmLayout()}renderBuildBar();SFX.tap()}
 function bmSetTab(id){BM.tab[BM.cat]=id;renderBuildBar();SFX.tap()}
@@ -5367,7 +5334,7 @@ function drawDrive(c,t){
   c.restore();
  });
  c.restore();
- T(c,going?({xmas:'Vroom! Off to the Christmas house!',office:'Vroom! Off to work!',zoo:'Vroom! Off to the zoo!',waterpark:'Vroom! Off to the water park!',carnival:'Vroom! Off to the carnival!',vet:'Vroom! Off to the vet!',cafe:'Vroom! Off to the caf\u00e9!',market:'Vroom! Off to the supermarket!',map:'Vroom! Off to town!',playground:'Vroom! Off to the playground!',school:'Vroom! Off to school!',beach:'Vroom! Off to Attleboro Beach!',fashion:'Vroom! Off to the Fashion Show!'}[TRIP.dest]||'Vroom! Off to the pool!'):'Heading home!',(VW||1280)/2,160,36,'#fff','#3a7fc0',null,6);
+ T(c,going?({petshop:'Vroom! Off to the Pet Shop!',xmas:'Vroom! Off to the Christmas house!',office:'Vroom! Off to work!',zoo:'Vroom! Off to the zoo!',waterpark:'Vroom! Off to the water park!',carnival:'Vroom! Off to the carnival!',vet:'Vroom! Off to the vet!',cafe:'Vroom! Off to the caf\u00e9!',market:'Vroom! Off to the supermarket!',map:'Vroom! Off to town!',playground:'Vroom! Off to the playground!',school:'Vroom! Off to school!',beach:'Vroom! Off to Attleboro Beach!',fashion:'Vroom! Off to the Fashion Show!'}[TRIP.dest]||'Vroom! Off to the pool!'):'Heading home!',(VW||1280)/2,160,36,'#fff','#3a7fc0',null,6);
 }
 
 function updateTrip(dt){
@@ -8604,7 +8571,8 @@ const MAP_PLACES=[
  {id:'carnival',name:'Carnival',x:760,y:186,w:220,h:150,row:-1},
  {id:'waterpark',name:'Water Park',x:1128,y:186,w:220,h:150,row:-1},   // GRO-42: in MAP_LOT_WATER
  {id:'office',name:'Office',x:944,y:186,w:140,h:150,row:-1,isNew:true},   // GRO-45: MAP_LOT_OFFICE, horizon gap between the Carnival and the Water Park
- {id:'xmas',name:'Xmas House',x:345,y:186,w:134,h:150,row:-1,isNew:true},   // GRO-47: MAP_LOT_XMAS, horizon left of the Zoo (the sun moved left to make room)
+ {id:'petshop',name:'Pet Shop',x:224,y:186,w:104,h:150,row:-1},   // GRO-48: MAP_LOT_PETSHOP, the far-left horizon slot (the sun moved right). Data-driven: move the lot by editing x/y/row here (+ MAP_LOT_PETSHOP)
+ {id:'xmas',name:'Xmas House',x:345,y:186,w:134,h:150,row:-1,isNew:true,labelDx:12},   // GRO-47: MAP_LOT_XMAS, horizon left of the Zoo (the sun moved left to make room)
  {id:'zoo',name:'Zoo',x:525,y:186,w:220,h:150,row:-1},   // GRO-43: MAP_LOT_ZOO, horizon left of the Carnival (right of the sun)
  {id:'home',name:'Pet House',x:125,y:640,w:210,h:150,row:1},
  {id:'playground',name:'Playground',x:375,y:640,w:210,h:150,row:1},
@@ -8619,6 +8587,9 @@ const MAP_LOT_WATER={x:1128,y:186,w:220,h:150,row:-1};
 const MAP_LOT_ZOO={x:525,y:186,w:220,h:150,row:-1};   // GRO-43
 const MAP_LOT_OFFICE={x:944,y:186,w:140,h:150,row:-1};   // GRO-45
 const MAP_LOT_XMAS={x:345,y:186,w:134,h:150,row:-1};   // GRO-47
+const MAP_SUN={x:688,y:50,s:0.62};   // GRO-48
+const MAP_LOT_PETSHOP={x:224,y:186,w:104,h:150,row:-1};   // GRO-48 (mirrors the MAP_PLACES entry)
+const MAP_LBL_COL={home:'#ff5c8a',pool:'#3aa0d8',school:'#d9703f',fashion:'#d9608f',carnival:'#ff5c8a',playground:'#a66cff',beach:'#e0a100',visit:'#ff8fb8',vet:'#2fa39a',waterpark:'#1f9fd8',zoo:'#2fa86a',office:'#7a5cc7',xmas:'#c9453f',petshop:'#d9608f'};   // GRO-48: one label-colour table (was inlined twice)
 const MAP_CONN_BACK=[250,750],MAP_CONN_FRONT=[500,1000];
 let MAP=null,MAP_HINTED=false;
 function mapPlace(id){return MAP_PLACES.find(p=>p.id===id)||null}
@@ -8778,7 +8749,7 @@ function drawMapSky(c,t,xL,xR){
  const g=grad('mapSky',()=>{const g=cx.createLinearGradient(0,-400,0,MAP_TOP);g.addColorStop(0,'#7ec8f8');g.addColorStop(0.7,'#bfe8ff');g.addColorStop(1,'#e4f6ff');return g});
  c.fillStyle=g;c.fillRect(xL,-420,xR-xL,MAP_TOP+440);
  // smiling sun with sunglasses
- c.save();c.translate(205,84);c.scale(0.8,0.8);c.translate(-258,-74);   // GRO-47: the sun moved left + a little smaller (the Christmas House lives at x=345)
+ c.save();c.translate(MAP_SUN.x,MAP_SUN.y);c.scale(MAP_SUN.s,MAP_SUN.s);c.translate(-258,-74);   // GRO-48: the sun sits in the top-centre sky now (the Pet Shop took the far-left horizon slot); MAP_SUN is the one place to move it
  c.save();c.translate(258,74);c.rotate(t*0.15);for(let k=0;k<12;k++){c.rotate(TAU/12);RR(c,46,-5,20,10,5,'#ffe27a')}c.restore();
  C(c,258,74,40,'#ffe066','#f2b400',4);
  RR(c,231,62,24,15,6,'#3d3a4f');RR(c,261,62,24,15,6,'#3d3a4f');L(c,[255,67,261,67],'#3d3a4f',3);
@@ -8828,8 +8799,8 @@ function drawMapPlace(c,pl,t){
  c.save();{const k=MAP_ART*(pr?1.06:1);c.translate(bx,by);c.scale(k,k);c.translate(-bx,-by)}
  const fn=MAP_DRAW[pl.id];if(fn)fn(c,bx,by,t,pl);
  c.restore();
- const col={home:'#ff5c8a',pool:'#3aa0d8',school:'#d9703f',fashion:'#d9608f',carnival:'#ff5c8a',playground:'#a66cff',beach:'#e0a100',visit:'#ff8fb8',vet:'#2fa39a',waterpark:'#1f9fd8',zoo:'#2fa86a',office:'#7a5cc7',xmas:'#c9453f'}[pl.id];
- {const tx=(pl.locked?'🔒 ':'')+pl.name,ly=pl.row===-1?pl.y-4:pl.y-18,lx=pl.x+(pl.id==='xmas'?-100:0);layer(c,'mapLabel_'+pl.id,tx+'|'+ly+'|'+col+'|'+pr+'|'+(document.fonts?document.fonts.status:''),lx-260,ly-30,520,64,c=>mlabel(c,tx,lx,ly,col,pr))}   // GRO-44: cached label
+ const col=MAP_LBL_COL[pl.id];
+ {const tx=(pl.locked?'🔒 ':'')+pl.name,ly=pl.row===-1?pl.y-4:pl.y-18,lx=pl.x+(pl.labelDx||0);layer(c,'mapLabel_'+pl.id,tx+'|'+ly+'|'+col+'|'+pr+'|'+(document.fonts?document.fonts.status:''),lx-260,ly-30,520,64,c=>mlabel(c,tx,lx,ly,col,pr))}   // GRO-44: cached label
  c.restore();
 }
 const MAP_DRAW={
@@ -8989,7 +8960,7 @@ function drawWorldMap(c,t){
  for(const car of MAP.cars)if(car.road==='top')mcarSmall(c,car);
  for(const pl of MAP_PLACES)if(pl.row===0)drawMapPlace(c,pl,t);
  for(const pl of MAP_PLACES)if(pl.row===-1){   // GRO-47: redraw horizon labels above the top-road cars and the mid-row roofs (the school clock and the orange car used to cover the Xmas House)
-  const pr=MAP&&MAP.press===pl.id,col={carnival:'#ff5c8a',waterpark:'#1f9fd8',zoo:'#2fa86a',office:'#7a5cc7',xmas:'#c9453f'}[pl.id],tx=(pl.locked?'🔒 ':'')+pl.name,ly=pl.y-4,lx=pl.x+(pl.id==='xmas'?-100:0);
+  const pr=MAP&&MAP.press===pl.id,col=MAP_LBL_COL[pl.id],tx=(pl.locked?'🔒 ':'')+pl.name,ly=pl.y-4,lx=pl.x+(pl.labelDx||0);
   layer(c,'mapLabel_'+pl.id,tx+'|'+ly+'|'+col+'|'+pr+'|'+(document.fonts?document.fonts.status:''),lx-260,ly-30,520,64,c=>mlabel(c,tx,lx,ly,col,pr))}
  for(const lx of MAP_CONN_BACK)mlamp(c,lx+28,MAP_AVE-34);
  for(const car of MAP.cars)if(car.road==='ave'&&car.dir<0)mcarSmall(c,car);
@@ -9378,16 +9349,17 @@ TRIPS.splice(TRIPS.findIndex(d=>d.id==='carnival'),0,{id:'market',name:'Supermar
 let MK=null,PUT=null;
 const MK_OL='#4b3f5b';
 const FRIDGE_CAP=40,FRIDGE_ITEM_CAP=9;
-const MK_SHELF=[
- {id:'fruit',name:'Fruit',col:'#ff8f8f',items:['apple','banana','strawberries']},
- {id:'veg',name:'Veggies',col:'#7ed957',items:['carrot','broccoli','grapes']},
- {id:'bakery',name:'Bakery',col:'#f3b26b',items:['bread','cookie','donuts']},
+const MK_SHELF=[   // GRO-48: ALL food is bought here now (the Pet Shop sells only eggs + toys): 6 shelves x up to 4 rows = the 21 foods
+ {id:'fruit',name:'Fruit',col:'#ff8f8f',items:['apple','banana','grapes','strawberries']},
+ {id:'veg',name:'Fresh',col:'#7ed957',items:['carrot','broccoli','blueberries']},
+ {id:'bakery',name:'Bakery',col:'#f3b26b',items:['bread','cookie','donuts','pumpkinpie']},
+ {id:'sweets',name:'Sweets',col:'#ff9fd0',items:['gumdrops','cupcakes','cake']},
  {id:'dairy',name:'Dairy',col:'#7cc8ff',items:['milk','cheese','eggs']},
- {id:'frozen',name:'Fish & Frozen',col:'#9fb6ff',items:['fish','icecream','popsicle']}
+ {id:'frozen',name:'Frozen',col:'#9fb6ff',items:['fish','icecream','popsicle','froyo']}
 ];
 const MK_SMALL={hamster:1,duck:1,bunny:1};
 function mkL(){
- const W=VW||1152,x0=W*0.025,x1=W*0.70,cw=(x1-x0)/5,rows=[262,372,482];
+ const W=VW||1152,x0=W*0.025,x1=W*0.70,cw=(x1-x0)/MK_SHELF.length,rows=[262,346,430,514];
  const cells=[];MK_SHELF.forEach((col,i)=>col.items.forEach((t,j)=>cells.push({t,col:i,row:j,x:x0+cw*(i+0.5),y:rows[j],w:cw,h:100})));
  const sx0=W*0.2,sx1=W*0.70-130,gap=(sx1-sx0)/4;
  return{W,x0,x1,cw,rows,cells,slotX:i=>sx0+gap*i,slotY:i=>i%2?612:680,
@@ -9566,10 +9538,10 @@ function drawMkBg(c,t,Lm){
  c.beginPath();c.moveTo(0,28);c.quadraticCurveTo(W/2,40,W,28);c.strokeStyle=MK_OL;c.lineWidth=2;c.stroke();
  // shelves
  const sh0=Lm.rows[0]-150;
- RR(c,Lm.x0-8,sh0-10,Lm.x1-Lm.x0+16,Lm.rows[2]-sh0+38,14,'#fff8ef',MK_OL,4);
+ RR(c,Lm.x0-8,sh0-10,Lm.x1-Lm.x0+16,Lm.rows[Lm.rows.length-1]-sh0+38,14,'#fff8ef',MK_OL,4);
  MK_SHELF.forEach((col,i)=>{const cx=Lm.x0+Lm.cw*i;
-  RR(c,cx+4,sh0,Lm.cw-8,Lm.rows[2]-sh0+18,10,shade(col.col,0.72));
-  if(col.id==='frozen'){c.save();c.globalAlpha=0.35+0.08*Math.sin(t*2);RR(c,cx+6,sh0+2,Lm.cw-12,Lm.rows[2]-sh0+12,10,'#e8f6ff');c.restore();for(let s=0;s<3;s++)star(c,cx+20+s*((Lm.cw-40)/2),sh0+20+((t*30+s*40)%200),3,'#fff')}
+  RR(c,cx+4,sh0,Lm.cw-8,Lm.rows[Lm.rows.length-1]-sh0+18,10,shade(col.col,0.72));
+  if(col.id==='frozen'){c.save();c.globalAlpha=0.35+0.08*Math.sin(t*2);RR(c,cx+6,sh0+2,Lm.cw-12,Lm.rows[Lm.rows.length-1]-sh0+12,10,'#e8f6ff');c.restore();for(let s=0;s<3;s++)star(c,cx+20+s*((Lm.cw-40)/2),sh0+20+((t*30+s*40)%200),3,'#fff')}
   // hanging sign
   const sy=sh0+8+Math.sin(t*2+i)*1.5;
   RR(c,cx+10,sy-2,Lm.cw-20,34,12,col.col,MK_OL,3);
@@ -9664,7 +9636,7 @@ function drawMarket(c,t){
 // ---------- input ----------
 function mkCartAt(lx,ly){let best=null,bd=1e9;for(const id of MK.ids){const cp=MK.pets[id];if(!cp||cp.st!=='shop')continue;const tp=mkCartTop(cp);const d=Math.hypot(lx-tp.x,ly-(tp.y+10));if(d<80&&d<bd){bd=d;best=id}}return best}
 function mkPetAt(lx,ly){for(const id of MK.ids.slice().reverse()){const cp=MK.pets[id];if(!cp)continue;const x0=cp.x-40,x1=cp.basket?cp.x+60:cp.x+132;if(lx>x0&&lx<x1&&ly>cp.y-120&&ly<cp.y+24)return id}return null}
-function mkCellAt(lx,ly){return mkL().cells.find(c=>Math.abs(lx-c.x)<c.w/2&&ly>c.y-96&&ly<c.y+14)||null}
+function mkCellAt(lx,ly){return mkL().cells.find(c=>Math.abs(lx-c.x)<c.w/2&&ly>c.y-78&&ly<c.y+6)||null}
 function marketDown(lx,ly){
  if(!MK)return;const Lm=mkL(),b=Lm.btn;
  if(Math.hypot(lx-b.x,ly-b.y)<b.r+10){if(MK.chk){MK.chk.fast=true;SFX.tap()}else marketCheckout();return}
@@ -12936,8 +12908,218 @@ function xmScr(x,y){const k=SC/(DPR||1);return{x:x*k,y:y*k}}
 function xmBtnScreen(n){const b=xmL()[n];return xmScr(b.x,b.y)}
 function xmToolScreen(id){const b=xmL().tools.find(q=>q.id===id);return xmScr(b.x,b.y)}
 function xmPetScreen(i){const vp=XM.pets[XM.ids[i]];return xmScr(vp.x,vp.y-50*vp.s/0.5)}
+// ---------- GRO-48: PET SHOP trip (a World Map lot; it used to be a room in the house) ----------
+// World Map: a cute pink shop on the horizon (MAP_LOT_PETSHOP / MAP_PLACES.petshop, data-driven so the lot can move when the map is redesigned).
+// Arrive: the 5 trip pets walk to the shop door, then go in. Inside = the old shop look (egg shelves, the bunny shopkeeper behind the counter,
+// a toy shelf + toy bin). Tap the EGG shelf / counter -> the Pet Shop modal on Eggs; tap the TOY shelf / bin -> the modal on Toys.
+// The Pet Shop sells ONLY eggs and pet toys (food = the Supermarket; furniture / wallpaper = Building Mode). The purchase UI is openShop()/buy() in 5_ui.js.
+// Buying: eggs -> the pets cheer + sparkles; a toy -> the pets play with it for a moment; the Glow-Up -> a rainbow burst.
+// Save: nothing new is stored (S.upgraded already existed); save stays v7.
+// Perf (PERFORMANCE_RULES.md): the storefront and the interior are layer()s, the pets / keeper reuse option objects, parts are capped, no
+// gradients / shadows / filters per frame.
+TRIPS.push({id:'petshop',name:'Pet Shop',unlock:true,blurb:'Buy eggs and pet toys!'});
+TRIP_ICON.petshop='<svg class="ti" viewBox="0 0 40 40"><path d="M6 17h28v17H6z" fill="#ffd9e8" stroke="#4a3a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 17l3-9h26l3 9z" fill="#ff8fb8" stroke="#4a3a5c" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="14" cy="26" rx="4" ry="5" fill="#fff6d8" stroke="#4a3a5c" stroke-width="2"/><rect x="22" y="22" width="8" height="12" rx="2" fill="#ffc93c" stroke="#4a3a5c" stroke-width="2"/></svg>';
+let PS=null;
+const PS_OL='#4a3a5c',PS_GY=560;
+const PS_KEEPER={id:7,sp:'bunny',col:'#fff2f8'},PS_KO={t:0,happy:false,blink:false};
+function psPet(id){return PETS.find(q=>q.id===id)}
+function psMkPet(i,id){return{i,id,x:-60-i*62,y:650,tx:0,ty:650,dir:1,walking:false,walkPh:0,hop:0,jv:0,happy:0,s:0.5,fx:null,fxT:0,idleT:rand(1,3),toy:null,toyT:0,
+ o:{t:0,dir:1,walk:false,walkPh:0,happy:false,jump:0,jv:0,blink:false,state:null,fx:null,fxT:0,anim:null,noShadow:true}}}
+// ----- layout (logical px; W = visible width), rebuilt only when the width changes -----
+let PS_LM=null;
+function psL(){const W=VW||1152;if(PS_LM&&PS_LM.W===W)return PS_LM;
+ const ex=W*0.05,ew=Math.min(360,W*0.32),tw=Math.min(300,W*0.28),tx=W*0.68;
+ PS_LM={W,cx:W*0.5,
+  eggs:{x:ex,w:ew,y0:226,y1:540,sy:[336,478]},toys:{x:tx,w:tw,y0:226,y1:540,sy:[336,478]},
+  counter:{x:W*0.5-125,w:250,y:430,h:150},bin:{x:W*0.72,y:640,w:130},
+  door:{x:W*0.5+86,y:PS_GY-88,w:96,h:176},
+  back:{x:W-128,y:668,w:216,h:64},go:{x:W-128,y:592,w:216,h:64}};
+ return PS_LM}
+function psIn(b,lx,ly){return Math.abs(lx-b.x)<b.w/2+8&&Math.abs(ly-b.y)<b.h/2+8}
+function psSay(s,d){if(PS)PS.msg={s,t:d||2.4}}
+// ----- trip begin / leave -----
+function beginPetshopPlay(){
+ if(!TRIP)return;TRIP.phase='play';TRIP.t=0;TRIP.ball=null;TRIP.sinkies=[];
+ const ids=TRIP.pets.slice();
+ PS={ids,pets:{},scene:'out',t:0,fade:1,msg:null,press:null,walkIn:true,inT:0,buys:0,kcheer:0,burstT:0,glow:0};
+ ids.forEach((id,i)=>{PS.pets[id]=psMkPet(i,id);const p=psPet(id);if(p){p.held=false;p.state='idle';p.anim=null}});
+ psPlace('out');
+ S.trip={dest:'petshop',petIds:TRIP.pets,phase:'play'};setHud();save();SFX.happy();
+ [523,659,784,0,659,784,1047].forEach((f,i)=>{if(f)tone(f,.14,'triangle',.05,1,i*0.15)})
+}
+function petshopLeave(){PS=null}
+function psPlace(sc){const LM=psL(),W=LM.W;if(!PS)return;PS.scene=sc;PS.fade=0.6;PARTS.length=0;PS.press=null;
+ const n=PS.ids.length;
+ PS.ids.forEach((id,i)=>{const vp=PS.pets[id];if(!vp)return;vp.fx=null;vp.hop=0;vp.jv=0;vp.walking=false;vp.happy=0;vp.toy=null;vp.s=0.5;
+  if(sc==='out'){if(vp.x>W||vp.x<-5||PS.walkIn){vp.x=-50-i*66;vp.y=650+(i%2)*14}vp.tx=clamp(LM.door.x-170+i*(300/Math.max(1,n-1)),90,W-160);vp.ty=650+(i%2)*14;vp.dir=1}
+  else{vp.x=clamp(W*0.2+i*W*0.12,W*0.14,W-300);vp.y=664+(i%2)*14;vp.tx=vp.x;vp.ty=vp.y;vp.dir=i%2?-1:1}});
+ PS.msg=null;
+ if(sc==='in'&&PS.ids.length)psSay('Eggs and toys! Tap a shelf!',2.6)}
+function psGo(sc){PS&&psPlace(sc);SFX.whoosh&&SFX.whoosh()}
+// ----- pets -----
+function psUpdPets(dt,sp){for(const id of PS.ids){const vp=PS.pets[id],p=psPet(id);if(!vp||!p)continue;
+ if(vp.hop>0||vp.jv>0){vp.jv-=1500*dt;vp.hop=Math.max(0,vp.hop+vp.jv*dt);if(vp.hop<=0){vp.hop=0;vp.jv=0}}
+ vp.happy=Math.max(0,vp.happy-dt);if(vp.fx){vp.fxT+=dt;if(vp.fxT>1.3)vp.fx=null}
+ if(vp.toy){vp.toyT+=dt;if(vp.toyT>2.6)vp.toy=null;else if(vp.hop<=0&&vp.toyT%0.7<dt){vp.hop=0.1;vp.jv=300}}
+ p.blinkT=(p.blinkT||1)-dt;if(p.blinkT<=0){p.blink=0.15;p.blinkT=rand(1.6,3.6)}if(p.blink>0)p.blink-=dt;
+ const dx=vp.tx-vp.x,dy=vp.ty-vp.y,dist=Math.hypot(dx,dy);
+ if(dist>2){const v=Math.min(dist,(sp||140)*dt);vp.x+=dx/dist*v;vp.y+=dy/dist*v;vp.walkPh+=dt*10;vp.walking=true;if(Math.abs(dx)>1)vp.dir=dx>=0?1:-1}else vp.walking=false}}
+function psCheer(vp,heart){vp.happy=1.6;vp.fx='cheer';vp.fxT=0;if(vp.hop<=0){vp.hop=0.1;vp.jv=320+rand(0,80)}if(heart)part('heart',vp.x,vp.y-120*vp.s/0.5)}
+function psDrawPet(c,vp,t){const p=psPet(vp.id);if(!p)return;const o=vp.o,s=vp.s;
+ E(c,vp.x,vp.y+2,40*s,10*s,0,'rgba(40,30,60,.2)');
+ o.t=t;o.dir=vp.dir;o.walk=vp.walking;o.walkPh=vp.walkPh;o.happy=vp.happy>0;o.jump=vp.hop;o.jv=vp.jv;o.blink=p.blink>0;o.fx=vp.fx;o.fxT=vp.fxT;
+ drawPet(c,p,vp.x,vp.y-vp.hop*0.6,s,o);
+ if(vp.toy){const u=vp.toyT,b=Math.abs(Math.sin(u*5))*26;drawItem(c,vp.toy,vp.x+vp.dir*34,vp.y-52-b,0.55,t,{noShadow:1,rot:u*2})}}
+function psPetAt(lx,ly){for(let i=PS.ids.length-1;i>=0;i--){const vp=PS.pets[PS.ids[i]];if(vp&&Math.abs(lx-vp.x)<46*vp.s/0.5&&ly>vp.y-150*vp.s/0.5&&ly<vp.y+16)return vp}return null}
+function psPoke(vp){if(vp.hop<=0){vp.hop=0.1;vp.jv=340}vp.happy=1;part('heart',vp.x,vp.y-120*vp.s/0.5);SFX.squeak&&SFX.squeak(1.1)}
+// ----- reactions to a purchase (called by buy() in 5_ui.js; no-op outside the trip) -----
+function psOnBuy(t){if(!PS||PS.scene!=='in')return;const d=IT[t];if(!d)return;PS.buys++;PS.kcheer=1.6;const LM=psL();
+ if(d.k==='egg'){for(const id of PS.ids){const vp=PS.pets[id];if(vp)psCheer(vp,true)}part('star',LM.eggs.x+LM.eggs.w/2,300,{col:'#ffd23f'});part('star',LM.cx,420,{col:'#ff8fb8'});psSay('Your egg is on its way!',2.2)}
+ else if(d.k==='toy'){for(const id of PS.ids){const vp=PS.pets[id];if(vp){psCheer(vp,false);vp.toy=t;vp.toyT=rand(0,0.4)}}psSay('Playtime!',2)}}
+function psBurst(){if(!PS)return;PS.burstT=1.4;PS.glow=1;for(let i=0;i<14;i++)part('star',psL().W*0.5+rand(-260,260),rand(120,380));for(const id of PS.ids){const vp=PS.pets[id];if(vp)psCheer(vp,true)}psSay('The shop is sparkly!',2.4)}
+// ===== update =====
+function updatePetshop(dt){
+ if(!PS)return;PS.t+=dt;if(PS.fade>0)PS.fade=Math.max(0,PS.fade-dt*2.2);if(PS.msg)PS.msg.t-=dt;if(PS.kcheer>0)PS.kcheer-=dt;if(PS.burstT>0)PS.burstT-=dt;PS.glow=Math.max(0,PS.glow-dt*0.6);
+ const LM=psL(),W=LM.W;
+ if(PS.scene==='out'){psUpdPets(dt,125);
+  if(PS.walkIn){let all=true;for(const id of PS.ids){const v=PS.pets[id];if(v.walking||Math.abs(v.x-v.tx)>3)all=false}
+   if(all){if(PS.inT===0){for(const id of PS.ids)psCheer(PS.pets[id],true);psSay('The Pet Shop!',1.8)}PS.inT+=dt;if(PS.inT>1.5){PS.walkIn=false;psGo('in')}}}}
+ else{psUpdPets(dt,120);
+  for(const id of PS.ids){const vp=PS.pets[id];if(vp.walking)continue;vp.idleT-=dt;if(vp.idleT<=0){vp.idleT=rand(2.5,5);const q=Math.random();if(q<0.55){vp.tx=clamp(vp.x+rand(-180,180),W*0.14,W-300);vp.ty=clamp(vp.y+rand(-10,10),654,700)}else if(q<0.8){vp.hop=0.1;vp.jv=300;vp.happy=1}else vp.dir=-vp.dir}}}
+}
+// ===== art =====
+function psCloud(c,x,y,s){C(c,x,y,22*s,'#fff');C(c,x+24*s,y+6*s,17*s,'#fff');C(c,x-24*s,y+6*s,16*s,'#fff');RR(c,x-40*s,y+6*s,80*s,16*s,8*s,'#fff')}
+function psStoreStatic(c,W,up){const O=PS_OL,cx=W*0.5,GY=PS_GY;
+ const sky=c.createLinearGradient(0,0,0,GY);sky.addColorStop(0,'#8fd0ff');sky.addColorStop(1,'#e6f7ff');c.fillStyle=sky;c.fillRect(-10,-10,W+20,GY+10);
+ psCloud(c,W*0.12,90,1.1);psCloud(c,W*0.82,70,1);psCloud(c,W*0.64,150,0.8);
+ // far hedges + trees
+ for(const[tx,ts]of[[W*0.06,1],[W*0.15,0.8],[W*0.9,1],[W*0.97,0.85]]){RR(c,tx-6,GY-70*ts,12,76*ts,3,'#8a5a2a',O,2.5);C(c,tx,GY-96*ts,40*ts,'#7ed957',O,3);C(c,tx-18*ts,GY-84*ts,22*ts,'#98e873');C(c,tx+4*ts,GY-110*ts,12*ts,'#b4f08e')}
+ // ground: grass strip, sidewalk, street
+ c.fillStyle='#a6e07a';c.fillRect(-10,GY-12,W+20,30);c.fillStyle='#efe3ef';c.fillRect(-10,GY+14,W+20,H);
+ c.fillStyle='#e0d0e2';for(let k=-10;k<W+20;k+=110)c.fillRect(k,GY+14,4,H);L(c,[-10,GY+14,W+10,GY+14],O,3);
+ // building
+ const bx=cx-270,bw=540,top=GY-300;
+ RR(c,bx,top,bw,300,10,'#ffd9e8',O,4.5);
+ c.save();rrp(c,bx,top,bw,300,10);c.clip();for(let j=0;j<12;j++)for(let k=0;k<11;k++){const x0=bx+k*50+(j%2)*25-25,y0=top+j*26;c.fillStyle=(j+k)%2?'rgba(255,255,255,.28)':'rgba(255,190,214,.35)';c.fillRect(x0,y0,48,24)}c.restore();
+ RR(c,bx-14,top-26,bw+28,34,12,up?'#ffd23f':'#ff8fb8',O,4.5);
+ RR(c,cx-175,top-84,350,74,34,up?'#ffd23f':'#ff8fb8','#fff',7);T(c,'PET SHOP',cx,top-47,46,'#fff',up?'#e0a100':'#d9608f');
+ heart(c,cx-208,top-46,22,'#ff6b8f','#fff');heart(c,cx+208,top-46,22,'#ff6b8f','#fff');
+ if(up){star(c,cx-160,top-96,18,'#ffd23f','#fff',0.2);star(c,cx+160,top-96,18,'#ffd23f','#fff',-0.2)}
+ // awning
+ const aw=up?RAINBOW:['#ff8fb8','#fff'],n=12,aw0=bx-18,ww=(bw+36)/n;
+ for(let k=0;k<n;k++){const ax=aw0+k*ww;c.beginPath();c.moveTo(ax,top+22);c.lineTo(ax+ww,top+22);c.lineTo(ax+ww,top+64);c.arc(ax+ww/2,top+64,ww/2,0,Math.PI);c.closePath();P(c,aw[k%aw.length],'#e58bb0',2.5)}
+ // window with eggs + toys
+ const wx=bx+34,wy=top+112,ww2=210,wh=150;
+ RR(c,wx-10,wy-10,ww2+20,wh+20,12,'#fff',O,4);RR(c,wx,wy,ww2,wh,8,'#cdeeff',O,3);L(c,[wx+14,wy+34,wx+50,wy+10],'rgba(255,255,255,.75)',5);
+ for(const sy of[wy+68,wy+136]){RR(c,wx+8,sy,ww2-16,10,5,'#e8c48f','#b88a4f',2.5)}
+ ['common','uncommon','rare'].forEach((s,k)=>drawEgg(c,s,wx+44+k*58,wy+68,0.46,0,{noShadow:1}));
+ drawItem(c,'ball',wx+52,wy+136,0.5,0,{noShadow:1});drawItem(c,'duckie',wx+110,wy+136,0.5,0,{noShadow:1});drawItem(c,'teddy',wx+170,wy+136,0.5,0,{noShadow:1});
+ RR(c,wx-16,wy+wh+8,ww2+32,14,6,'#e8c48f','#b88a4f',3);for(let k=0;k<5;k++){C(c,wx+6+k*48,wy+wh+4,9,'#ff9fbf',O,2);C(c,wx+6+k*48,wy+wh-6,6,'#7ed957',O,2)}
+ // door
+ const dr=psL().door,dx=dr.x-dr.w/2;
+ RR(c,dx-8,GY-dr.h-8,dr.w+16,dr.h+8,10,'#fff',O,4);RR(c,dx,GY-dr.h,dr.w,dr.h,8,up?'#ffd23f':'#7cc8ff',O,4);RR(c,dx+12,GY-dr.h+14,dr.w-24,74,8,'#e8f8ff',O,3);L(c,[dx+dr.w/2,GY-dr.h+14,dx+dr.w/2,GY-dr.h+88],O,2.5);
+ C(c,dx+dr.w-14,GY-62,6,'#ffd23f',O,2);
+ // paw sign + hanging OPEN
+ RR(c,dr.x-36,GY-dr.h-52,72,34,10,'#fff',O,3);T(c,'OPEN',dr.x,GY-dr.h-35,18,'#ff6b8f');
+ c.fillStyle='#ff9fbf';C(c,dr.x,GY-120,9,'#ff9fbf');for(const[a,b]of[[-11,-16],[0,-20],[11,-16]])C(c,dr.x+a,GY-120+b,4,'#ff9fbf');
+ // flower pots + mat
+ for(const px of[bx+12,bx+bw-18]){RR(c,px-16,GY-26,32,28,5,'#ff9f6b',O,3);for(let k=0;k<3;k++){L(c,[px-8+k*8,GY-26,px-12+k*12,GY-60],'#4cc46c',3);C(c,px-12+k*12,GY-64,8,['#ff8fb8','#ffd23f','#c79bff'][k],O,2)}}
+ E(c,dr.x,GY+34,92,16,0,'#ffd3e3','#e58bb0',3);
+ // little egg pyramid by the door
+ drawEgg(c,'legendary',bx+bw+60<W-10?bx+bw+60:W-40,GY+4,0.5,0,{noShadow:1})}
+function psRoomStatic(c,W,up){const O=PS_OL,LM=psL(),cx=W*0.5;
+ c.fillStyle='#fde9f1';c.fillRect(-10,-10,W+20,WALL_BOT+10);c.fillStyle='#f9d9e7';for(let k=0;k<W;k+=80)c.fillRect(k,0,36,WALL_BOT);
+ c.fillStyle='#f3e3ee';c.fillRect(-10,WALL_BOT,W+20,H-WALL_BOT);c.fillStyle='#e8d3e3';for(let k=0;k<W;k+=80)c.fillRect(k,WALL_BOT,4,H);RR(c,-10,WALL_BOT-6,W+20,14,6,'#fff','#d9c3d6',2);
+ // bunting
+ for(let k=0;k<22;k++){const bx=k*(W/21),by=124+Math.sin(k*0.5)*6;c.beginPath();c.moveTo(bx-18,by);c.lineTo(bx+18,by);c.lineTo(bx,by+34);c.closePath();P(c,RAINBOW[k%6],O,2)}
+ // sign
+ RR(c,cx-160,34,320,76,38,up?'#ffd23f':'#ff8fb8','#fff',8);T(c,'PET SHOP',cx,76,46,'#fff',up?'#e0a100':'#d9608f');
+ heart(c,cx-196,74,22,'#ff6b8f','#fff');heart(c,cx+196,74,22,'#ff6b8f','#fff');
+ if(up){for(let k=0;k<22;k++){const lx=20+k*(W-40)/21,ly=212+Math.sin(k*0.9)*10;C(c,lx,ly,7,RAINBOW[k%6]);C(c,lx,ly,13,RAINBOW[k%6]+'44')}star(c,cx-232,40,18,'#ffd23f','#fff',0.2);star(c,cx+232,40,18,'#ffd23f','#fff',-0.2)}
+ // egg shelf unit
+ const e=LM.eggs;RR(c,e.x-14,e.y0,e.w+28,e.y1-e.y0,16,up?'#fff3fb':'#fff7ea','#e8cdb8',5);
+ c.save();rrp(c,e.x,e.y0+14,e.w,e.y1-e.y0-28,10);c.clip();patternFill(c,e.x,e.y0+14,e.w,e.y1-e.y0-28,up?{c1:'#ffeaf4',c2:'#fff7c4',pat:'stars'}:{c1:'#fff1dc',c2:'#ffe6c4',pat:'dots'});c.restore();
+ e.sy.forEach((sy,r)=>{RR(c,e.x-6,sy,e.w+12,18,8,'#e8c48f','#b88a4f',3);['common','uncommon','rare','legendary'].forEach((s,k)=>drawEgg(c,s,e.x+e.w*(0.14+k*0.24),sy,0.62,0,{noShadow:1}))});
+ // toy shelf unit
+ const y=LM.toys;RR(c,y.x-14,y.y0,y.w+28,y.y1-y.y0,16,'#eaf6ff','#b9d8ee',5);
+ c.save();rrp(c,y.x,y.y0+14,y.w,y.y1-y.y0-28,10);c.clip();patternFill(c,y.x,y.y0+14,y.w,y.y1-y.y0-28,{c1:'#dff1ff',c2:'#fff3c4',pat:'dots'});c.restore();
+ y.sy.forEach((sy,r)=>{RR(c,y.x-6,sy,y.w+12,18,8,'#e8c48f','#b88a4f',3);(r?['teddy','ball']:['ball','yarn','duckie']).forEach((s,k,a)=>drawItem(c,s,y.x+y.w*((k+0.5)/a.length),sy,r?0.8:0.72,0,{noShadow:1}))});
+ // toy bin
+ const b=LM.bin;RR(c,b.x-b.w/2,b.y-82,b.w,80,16,'#7cc8ff','#4a95cc',4);drawItem(c,'ball',b.x-26,b.y-70,0.52,0,{noShadow:1});drawItem(c,'ballpit',b.x+22,b.y-72,0.34,0,{noShadow:1});drawItem(c,'duckie',b.x+2,b.y-62,0.44,0,{noShadow:1});RR(c,b.x-b.w/2-5,b.y-82,b.w+10,32,12,'#a8dcff','#4a95cc',4);
+ // lamp + welcome mat
+ E(c,cx,662,120,20,0,'#ffd3e3','#e58bb0',3)}
+function psCounterStatic(c,W){const LM=psL(),k=LM.counter;
+ RR(c,k.x,k.y+12,k.w,k.h-12,14,'#ff9fbf','#d9608f',5);RR(c,k.x-12,k.y,k.w+24,26,12,'#fff','#e8cdb8',4);for(let i=0;i<4;i++)heart(c,k.x+36+i*58,k.y+90,12,'#ffd3e3');
+ // a tiny register + bell
+ RR(c,k.x+k.w-70,k.y-44,60,46,10,'#7cc8ff','#4a95cc',4);RR(c,k.x+k.w-62,k.y-36,44,15,4,'#d9f4ff');C(c,k.x+22,k.y-8,10,'#ffd23f','#e0a100',3)}
+function psKeeper(c,t){const LM=psL(),x=LM.cx;PS_KO.t=t;PS_KO.happy=PS.kcheer>0||Math.sin(t*0.7)>0.6;PS_KO.blink=(t%4)<0.15;
+ drawPet(c,PS_KEEPER,x-34,520,1.25,PS_KO);
+ c.save();c.translate(x-34,520);c.scale(1.25,1.25);L(c,[-20,-140,0,-130,20,-140,0,-150],'#d9608f',3,true,'#ff8fb8');C(c,0,-140,5,'#fff');c.restore()}
+function psBadge(c,x,y,t,i,kind){const b=Math.sin(t*3+i*1.7)*4;c.save();c.translate(x,y+b);C(c,0,3,25,'rgba(60,40,80,.18)');C(c,0,0,25,'#fff',PS_OL,3);
+ if(kind==='egg')drawEgg(c,'common',0,14,0.34,t,{noShadow:1});else drawItem(c,'ball',0,14,0.4,t,{noShadow:1});c.restore()}
+function psBtn(c,b,label,col,t){c.save();c.translate(b.x,b.y);const s=1+Math.sin(t*3)*0.02;c.scale(s,s);RR(c,-b.w/2,-b.h/2+5,b.w,b.h,b.h/2,'rgba(60,40,80,.18)');RR(c,-b.w/2,-b.h/2,b.w,b.h,b.h/2,col,PS_OL,3);T(c,label,0,1,21,'#fff');c.restore()}
+// ===== drawing =====
+function drawPetshop(c,t){
+ if(!PS){beginPetshopPlay();if(!PS)return}
+ const LM=psL(),W=LM.W,up=!!S.upgraded,u=up?'u':'n';
+ if(PS.scene==='out'){
+  layer(c,'psStore',W+u,0,0,W,H,c=>psStoreStatic(c,W,up));
+  for(const id of PS.ids)psDrawPet(c,PS.pets[id],t);
+  if(!PS.walkIn)psBtn(c,LM.go,'Go in','#ff7a3a',t)}
+ else{
+  layer(c,'psRoom',W+u,0,0,W,H,c=>psRoomStatic(c,W,up));
+  psKeeper(c,t);
+  layer(c,'psCounter',''+W,LM.counter.x-20,LM.counter.y-70,LM.counter.w+40,LM.counter.h+80,c=>psCounterStatic(c,W));
+  for(const id of PS.ids)psDrawPet(c,PS.pets[id],t);
+  const e=LM.eggs,y=LM.toys;psBadge(c,e.x+e.w/2,196,t,0,'egg');psBadge(c,y.x+y.w/2,196,t,1,'toy');
+  psBtn(c,LM.back,'\u25C0 Outside','#57b8ff',t)}
+ drawParts(c,PARTS);
+ if(PS.msg&&PS.msg.t>0){c.save();c.globalAlpha=Math.min(1,PS.msg.t*2);const w=Math.min(W*0.62,PS.msg.s.length*10+60);RR(c,W*0.5-w/2,PS.scene==='in'?124:76,w,40,18,'#fff',PS_OL,2.5);T(c,PS.msg.s,W*0.5,(PS.scene==='in'?124:76)+21,17,'#d9608f');c.restore()}
+ if(PS.fade>0){c.fillStyle='rgba(255,240,246,'+Math.min(1,PS.fade*1.4)+')';c.fillRect(-10,-10,W+20,H+20)}
+}
+// ===== input =====
+function psZone(lx,ly){const LM=psL(),e=LM.eggs,y=LM.toys,k=LM.counter,b=LM.bin;
+ if(lx>e.x-14&&lx<e.x+e.w+14&&ly>e.y0-6&&ly<e.y1)return'eggs';
+ if(lx>y.x-14&&lx<y.x+y.w+14&&ly>y.y0-6&&ly<y.y1)return'toys';
+ if(Math.abs(lx-b.x)<b.w/2+6&&ly>b.y-90&&ly<b.y+4)return'toys';
+ if(lx>k.x-12&&lx<k.x+k.w+12&&ly>k.y-150&&ly<k.y+k.h)return'eggs';
+ return null}
+function petshopDown(lx,ly){
+ if(!PS||PS.fade>0.3)return;const LM=psL();
+ if(PS.scene==='out'){const d=LM.door;
+  if(psIn(LM.go,lx,ly)&&!PS.walkIn||Math.abs(lx-d.x)<d.w/2+14&&ly>d.y-d.h/2-10&&ly<PS_GY+10){PS.walkIn=false;SFX.tap();psGo('in');return}
+  const vp=psPetAt(lx,ly);if(vp){psPoke(vp);return}if(PS.walkIn){PS.walkIn=false;psGo('in')}return}
+ if(psIn(LM.back,lx,ly)){SFX.tap();psPlace('out');PS.walkIn=false;return}
+ const z=psZone(lx,ly);if(z){PS.press=z;SFX.tap();return}
+ const vp=psPetAt(lx,ly);if(vp)psPoke(vp)}
+function petshopMove(){}
+function petshopUp(lx,ly){if(!PS)return;const pr=PS.press;PS.press=null;if(PS.scene==='in'&&pr&&psZone(lx,ly)===pr)openShop(pr==='toys'?'toys':'pets')}
+TRIP_MODS.petshop={begin:beginPetshopPlay,update:updatePetshop,draw:drawPetshop,down:petshopDown,move:petshopMove,up:petshopUp,leave:petshopLeave};
+// ===== World Map art: the little pink shop on the horizon =====
+MAP_DRAW.petshop=function(c,x,y,t){layer(c,'mapPetshop',''+x+'|'+y+'|'+(S.upgraded?1:0),x-72,y-112,144,132,c=>{const O=MAP_OL,up=!!S.upgraded;
+  E(c,x,y+7,70,11,0,'rgba(60,80,40,.25)');
+  // building + parapet sign
+  RR(c,x-52,y-62,104,66,5,'#ffd9e8',O,3.5);for(let j=1;j<3;j++)L(c,[x-52,y-62+j*22,x+52,y-62+j*22],'rgba(217,96,143,.25)',2);
+  RR(c,x-58,y-88,116,28,9,up?'#ffd23f':'#ff8fb8',O,3.5);T(c,'PET SHOP',x,y-74,15,'#fff',up?'#e0a100':'#d9608f');
+  // scalloped awning
+  const aw=up?RAINBOW:['#ff8fb8','#fff'];for(let k=0;k<6;k++){const ax=x-57+k*19;c.beginPath();c.moveTo(ax,y-58);c.lineTo(ax+19,y-58);c.lineTo(ax+19,y-48);c.arc(ax+9.5,y-48,9.5,0,Math.PI);c.closePath();P(c,aw[k%aw.length],'#e58bb0',1.8)}
+  // window with an egg + a ball, door
+  RR(c,x-44,y-38,44,32,3,'#cdeeff',O,2.5);drawEgg(c,'uncommon',x-30,y-8,0.2,0,{noShadow:1});C(c,x-12,y-14,6,'#ff8fb8',O,1.8);
+  RR(c,x+8,y-40,28,44,4,up?'#ffd23f':'#7cc8ff',O,2.8);RR(c,x+13,y-34,18,20,3,'#e8f8ff',O,1.8);C(c,x+31,y-12,2,'#ffd23f');
+  // egg + ball out front
+  drawEgg(c,'common',x+50,y+4,0.22,0,{noShadow:1});C(c,x-56,y-4,7,'#7cc8ff',O,2);
+  heart(c,x+50,y-98,7,'#ff6b8f','#fff')});
+ const k=1+Math.sin(t*3)*0.12;star(c,x-52,y-96,5*k,'#ffd23f','#fff',t*0.5)};
+// ----- test hooks (screen coordinates from logical ones; no gameplay use) -----
+function psScr(x,y){const k=SC/(DPR||1);return{x:x*k,y:y*k}}
+function psBtnScreen(n){const b=psL()[n];return psScr(b.x,b.y)}
+function psZoneScreen(n){const LM=psL();return n==='eggs'?psScr(LM.eggs.x+LM.eggs.w/2,420):n==='toys'?psScr(LM.toys.x+LM.toys.w/2,420):n==='counter'?psScr(LM.cx,500):psScr(LM.door.x,LM.door.y)}
+function psPetScreen(i){const vp=PS.pets[PS.ids[i]];return psScr(vp.x,vp.y-50*vp.s/0.5)}
 // ---------- save / load ----------
-function migrateSave(d){if(!d)return d;const v=d.v||1;if(v<2){d.v=2;d.floors=d.floors||1;if(d.camY==null)d.camY=0;d.stairs=d.stairs||[];if(!d.slots)d.slots=defaultSlots();const wall=d.wall||{},nw={};for(const k of Object.keys(wall)){if(/^[1-4]$/.test(String(k)))nw['1_'+(+k-1)]=wall[k];else nw[k]=wall[k]}d.wall=nw}d.floors=clamp(d.floors||1,1,MAX_FLOORS);if(!d.slots||d.slots.length<MAX_FLOORS){const sl=defaultSlots();if(d.slots)for(let i=0;i<d.slots.length;i++)sl[i]=d.slots[i];d.slots=sl}d.stairs=d.stairs||[];if(!d.freeRooms||d.freeRooms.length<4){const fr=[0,0,0,0];if(Array.isArray(d.freeRooms))d.freeRooms.forEach((n,i)=>fr[i]=n||0);d.freeRooms=fr}
+function migrateSave(d){if(!d)return d;const v=d.v||1;
+ // GRO-48: the Pet Shop room left the house (now a World Map trip), so the Game Park is room 5 (was 6). Optional flag, save stays v7; only runs once per old save.
+ if(!d.petshopMoved){d.petshopMoved=1;const mv=a=>{for(const o of(a||[])){if(typeof o.x!=='number')continue;if(o.x>=6*RW)o.x-=RW;else if(o.x>=5*RW)o.x=5*RW+200+(o.x-5*RW)*0.3}};mv(d.pets);mv(d.ents);if(typeof d.cam==='number'){if(d.cam>=5.5*RW)d.cam-=RW;else if(d.cam>4.9*RW)d.cam=3*RW}}
+if(v<2){d.v=2;d.floors=d.floors||1;if(d.camY==null)d.camY=0;d.stairs=d.stairs||[];if(!d.slots)d.slots=defaultSlots();const wall=d.wall||{},nw={};for(const k of Object.keys(wall)){if(/^[1-4]$/.test(String(k)))nw['1_'+(+k-1)]=wall[k];else nw[k]=wall[k]}d.wall=nw}d.floors=clamp(d.floors||1,1,MAX_FLOORS);if(!d.slots||d.slots.length<MAX_FLOORS){const sl=defaultSlots();if(d.slots)for(let i=0;i<d.slots.length;i++)sl[i]=d.slots[i];d.slots=sl}d.stairs=d.stairs||[];if(!d.freeRooms||d.freeRooms.length<4){const fr=[0,0,0,0];if(Array.isArray(d.freeRooms))d.freeRooms.forEach((n,i)=>fr[i]=n||0);d.freeRooms=fr}
  if(v<3){d.v=3;d.magicDust=d.magicDust||0;d.starDust=d.starDust||0;d.hotel=d.hotel||[];
   for(const p of(d.pets||[]))if(typeof assignBreed==='function')assignBreed(p);
   for(const e of(d.ents||[])){if(e.t&&String(e.t).indexOf('egg')===0&&!e.breed&&typeof rollEggContents==='function'){const lock=e.sp&&e.sp!=='mystery'?e.sp:null;const roll=rollEggContents(e.tier!=null?e.tier:0,lock);e.sp=roll.sp;e.breed=roll.breed;e.rarity=roll.rarity;e.tier=roll.tier;e.peeked=!!e.starter;if(!e.look)e.look=e.peeked?e.sp:(RARITY[e.tier]||e.sp)}}}
