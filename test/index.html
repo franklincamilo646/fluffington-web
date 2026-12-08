@@ -5334,7 +5334,7 @@ function drawDrive(c,t){
   c.restore();
  });
  c.restore();
- T(c,going?({party:'Vroom! Off to the party!',petshop:'Vroom! Off to the Pet Shop!',xmas:'Vroom! Off to the Christmas house!',office:'Vroom! Off to work!',zoo:'Vroom! Off to the zoo!',waterpark:'Vroom! Off to the water park!',carnival:'Vroom! Off to the carnival!',vet:'Vroom! Off to the vet!',cafe:'Vroom! Off to the caf\u00e9!',market:'Vroom! Off to the supermarket!',map:'Vroom! Off to town!',playground:'Vroom! Off to the playground!',school:'Vroom! Off to school!',beach:'Vroom! Off to Attleboro Beach!',fashion:'Vroom! Off to the Fashion Show!'}[TRIP.dest]||'Vroom! Off to the pool!'):'Heading home!',(VW||1280)/2,160,36,'#fff','#3a7fc0',null,6);
+ T(c,going?({nails:'Vroom! Off to the Nail Salon!',party:'Vroom! Off to the party!',petshop:'Vroom! Off to the Pet Shop!',xmas:'Vroom! Off to the Christmas house!',office:'Vroom! Off to work!',zoo:'Vroom! Off to the zoo!',waterpark:'Vroom! Off to the water park!',carnival:'Vroom! Off to the carnival!',vet:'Vroom! Off to the vet!',cafe:'Vroom! Off to the caf\u00e9!',market:'Vroom! Off to the supermarket!',map:'Vroom! Off to town!',playground:'Vroom! Off to the playground!',school:'Vroom! Off to school!',beach:'Vroom! Off to Attleboro Beach!',fashion:'Vroom! Off to the Fashion Show!'}[TRIP.dest]||'Vroom! Off to the pool!'):'Heading home!',(VW||1280)/2,160,36,'#fff','#3a7fc0',null,6);
 }
 
 function updateTrip(dt){
@@ -8588,7 +8588,8 @@ const MAP_PLACES=[
  {id:'carnival',name:'Carnival',x:1394,y:494,lx:1394,ly:546,row:1},
  {id:'zoo',name:'Zoo',x:1888,y:500,lx:1888,ly:553,row:1},
  {id:'xmas',name:'Xmas House',x:2125,y:500,lx:2125,ly:553,row:1,isNew:true},
- {id:'party',name:'Party Hall',x:186,y:490,lx:186,ly:580,row:1,isNew:true,overlay:true,nx:-120,ny:-66}   // GRO-50: procedural hall (MAP_DRAW.party, 6w_party.js) baked over Palette's unlabelled clock tower
+ {id:'party',name:'Party Hall',x:186,y:490,lx:186,ly:580,row:1,isNew:true,overlay:true,nx:-120,ny:-66},   // GRO-50: procedural hall (MAP_DRAW.party, 6w_party.js) baked over Palette's unlabelled clock tower
+ {id:'nails',name:'Nail Salon',x:1335,y:268,lx:1335,ly:356,row:0,isNew:true,overlay:true,nx:-92,ny:-92}   // GRO-51: procedural salon (MAP_DRAW.nails, 6x_nails.js) baked over the empty lot between the Pet Shop and the Office
 ];
 for(const p of MAP_PLACES){p.w=MAP_TAP_R*2;p.h=MAP_TAP_R*2}
 function mapPlace(id){return MAP_PLACES.find(p=>p.id===id)||null}
@@ -8596,7 +8597,7 @@ function mapPlace(id){return MAP_PLACES.find(p=>p.id===id)||null}
 function mapLotOf(id){const p=mapPlace(id);return{x:p.x,y:p.y,w:p.w,h:p.h,row:p.row}}
 const MAP_LOT=mapLotOf('vet'),MAP_LOT_WATER=mapLotOf('waterpark'),MAP_LOT_ZOO=mapLotOf('zoo'),MAP_LOT_OFFICE=mapLotOf('office'),MAP_LOT_XMAS=mapLotOf('xmas'),MAP_LOT_PETSHOP=mapLotOf('petshop');
 const MAP_SUN={x:1668,y:52,s:0.5};   // a small smiling sun in an empty bit of Palette's sky
-const MAP_LBL_COL={home:'#ff5c8a',pool:'#3aa0d8',school:'#d9703f',fashion:'#d9608f',carnival:'#ff5c8a',playground:'#a66cff',beach:'#e0a100',visit:'#ff8fb8',vet:'#2fa39a',waterpark:'#1f9fd8',zoo:'#2fa86a',office:'#7a5cc7',xmas:'#c9453f',petshop:'#d9608f',cafe:'#c27a4a',market:'#4caf50',party:'#c76bd9'};
+const MAP_LBL_COL={home:'#ff5c8a',pool:'#3aa0d8',school:'#d9703f',fashion:'#d9608f',carnival:'#ff5c8a',playground:'#a66cff',beach:'#e0a100',visit:'#ff8fb8',vet:'#2fa39a',waterpark:'#1f9fd8',zoo:'#2fa86a',office:'#7a5cc7',xmas:'#c9453f',petshop:'#d9608f',cafe:'#c27a4a',market:'#4caf50',party:'#c76bd9',nails:'#2fa58f'};
 const MAP_DRAW={};   // GRO-49: places are baked into the art now; older modules still register their (unused) little map pictures here
 let MAP=null,MAP_HINTED=false;
 
@@ -13037,7 +13038,7 @@ function ptL(){const W=VW||1152;if(PT_LM&&PT_LM.W===W)return PT_LM;const cx=W*0.
  const plates=[],cups=[];for(let i=0;i<5;i++){const x=W*(0.2+i*0.16);plates.push({x,y:582});cups.push({x:x+52,y:560})}
  const back=[cx+215,cx-215,cx-340,cx+340,cx+465].map(x=>clamp(x,64,W-64));
  PT_LM={W,cx,tableY0:470,tableY1:600,cake:{x:cx,y:384,rx:150,ry:46,h:92},plates,cups,back,
-  bottles:[{x:W*0.065,y:520,col:'#ff9f43',lab:'#fff3c4'},{x:W*0.13,y:520,col:'#ff6f9c',lab:'#fff'}],
+  bottles:[{x:58,y:522,col:'#ff9f43',lab:'#fff3c4'},{x:118,y:522,col:'#ff6f9c',lab:'#fff'}],
   swatch:PT_FROST.map((f,i)=>({x:66,y:236+i*72,r:31})),tools:['sprinkles'].concat(PT_TOPS).map((k,i)=>({k,x:262+i*92,y:662,r:38})),
   done:{x:W-104,y:660,w:168,h:74},party:{x:W-140,y:654,w:220,h:78},backBtn:{x:cx-310,y:196,w:84,h:62},again:{x:cx,y:478,w:250,h:76},
   gifts:PT_GIFTS.map((g,i)=>({k:g,x:cx+(i-1.5)*172,y:226,r:68})),box:{x:cx+165,y:704,w:184,h:150},front:704,
@@ -13288,7 +13289,7 @@ function ptDrawPet(c,vp,t){const p=ptPetObj(vp.id);if(!p)return;const o=vp.o,s=v
  const k=s/0.5,isB=vp.id===PT.bday;
  if(isB||!(typeof petWear==='function'&&!p.standIn&&petWear(p).head)){const sp=(typeof petLook==='function'?petLook(p):null)||SP[p.sp]||SP.puppy,hs=headShape(sp.face||'dog'),hy=vp.y-vp.hop*0.6+(hs[1]-hs[3]*0.82)*s;
   c.drawImage(ptHatCv(isB?'crown':PT_HAT_COLS[vp.i%4]),x-18*k+vp.dir*3*k,hy-30*k,36*k,36*k)}
- if(vp.hold){const hx=x-vp.dir*6*k,hy2=vp.y-30*k;c.save();c.translate(hx,hy2);c.scale(0.5,0.5);ptPlate(c,0,0,false,t);c.restore();if(vp.hold.slice>=0)ptSliceOnPlate(c,vp.hold.slice,hx,hy2,0.3,vp.hold.bite);ptCup(c,x+vp.dir*34*k,hy2+4,Math.max(0,PT.cups[vp.hold.cup]*(1-vp.hold.bite*0.8)),PT.cupCol[vp.hold.cup],0.5)}
+ if(vp.hold){const hx=x+vp.dir*30*k,hy2=vp.y-8*k;c.save();c.translate(hx,hy2);c.scale(0.5,0.5);ptPlate(c,0,0,false,t);c.restore();if(vp.hold.slice>=0)ptSliceOnPlate(c,vp.hold.slice,hx,hy2,0.28,vp.hold.bite);ptCup(c,x-vp.dir*32*k,hy2+2,Math.max(0,PT.cups[vp.hold.cup]*(1-vp.hold.bite*0.8)),PT.cupCol[vp.hold.cup],0.5)}
  if(vp.toy){const u=vp.toyT,b=Math.abs(Math.sin(u*4))*14;drawItem(c,vp.toy,x+vp.dir*40*k,vp.y-70*k-b,0.62*k,t,{noShadow:1,rot:Math.sin(u*3)*0.3})}}
 function ptHint(c,x,y,t){const b=Math.sin(t*5)*7,a=(t*1.4)%1;C(c,x,y,24+a*26,null,'rgba(255,111,156,'+(1-a).toFixed(2)+')',4);
  c.save();c.translate(x+14,y+18+b);c.rotate(-0.4);RR(c,-6,-26,12,30,6,'#fff',PT_OL,3);RR(c,-14,0,28,26,10,'#fff',PT_OL,3);c.restore()}
@@ -13374,11 +13375,15 @@ function ptDrawBox(c,t,LM,g){const O=PT_OL,b=LM.box,x=b.x,y=b.y,w=b.w,h=b.h,pop=
  for(let k=0;k<3;k++){if(k<tears)continue;const sx=-w/2+k*w/3;RR(c,sx,-h,w/3,h,k===0?10:k===2?10:0,g.wrap,O,3);for(let d=0;d<3;d++)C(c,sx+w/6+(d%2?-14:14),-h+30+d*40,7,'rgba(255,255,255,.55)')}
  if(tears>0&&tears<3){const ex=-w/2+tears*w/3;c.beginPath();c.moveTo(ex,-h);for(let i=0;i<=8;i++)c.lineTo(ex+(i%2?-10:6),-h+i*h/8);c.strokeStyle=O;c.lineWidth=2.5;c.stroke()}
  if(g.step==='ribbon'||g.step==='paper'){if(g.step==='ribbon'){RR(c,-12,-h,24,h,0,g.rib,O,2.5);RR(c,-w/2,-h*0.55-10,w,20,0,g.rib,O,2.5)}}
- // lid
- const lt=open?Math.min(1,g.t/0.35):0;c.save();c.translate(lt*w*0.7,-h-lt*120);c.rotate(lt*0.7);RR(c,-w/2-10,-22,w+20,30,8,tears>=3?'#e6b97f':g.wrap,O,3.5);
- if(g.step==='ribbon'){RR(c,-12,-22,24,30,0,g.rib,O,2.5);c.save();c.translate(0,-24-(g.pull?Math.max(0,g.pull.dy):0));E(c,-22,-10,24,14,-0.4,g.rib,O,3);E(c,22,-10,24,14,0.4,g.rib,O,3);C(c,0,-6,10,g.rib,O,3);c.restore()}
- c.restore();
- if(g.ribT>0&&g.ribT<0.8){const u=g.ribT/0.8;c.save();c.globalAlpha=1-u;c.translate(-u*80,-h-40-u*200);c.rotate(u*4);E(c,-22,-10,24,14,-0.4,g.rib,O,3);E(c,22,-10,24,14,0.4,g.rib,O,3);C(c,0,-6,10,g.rib,O,3);c.restore()}
+ // lid: wrapped like the box (paper colour + dots + ribbon trim); it pops up, flips and lands on the floor beside the box (never over a guest)
+const lu=open?Math.min(1,g.t/0.55):0,lx=lu*w*0.8;
+c.save();c.translate(lx,lu>0?-h-Math.sin(lu*Math.PI)*110+lu*(h-20):-h);c.rotate(lu*0.07);
+c.beginPath();c.moveTo(-w/2+8,-50);c.lineTo(w/2-8,-50);c.lineTo(w/2+12,-14);c.lineTo(-w/2-12,-14);c.closePath();P(c,shade(g.wrap,0.35),O,3.5);   // top face
+RR(c,-w/2-12,-14,w+24,28,7,g.wrap,O,3.5);for(let d=0;d<6;d++)C(c,-w/2+2+d*(w/5),-3+(d%2)*8,4.5,'rgba(255,255,255,.6)');   // wrapped front with dots
+RR(c,-w/2-12,6,w+24,8,4,g.rib,O,2.5);
+if(g.step==='ribbon'){RR(c,-12,-50,24,64,0,g.rib,O,2.5);c.save();c.translate(0,-52-(g.pull?Math.max(0,g.pull.dy):0));E(c,-22,-10,24,14,-0.4,g.rib,O,3);E(c,22,-10,24,14,0.4,g.rib,O,3);C(c,0,-6,10,g.rib,O,3);c.restore()}
+c.restore();
+if(g.ribT>0&&g.ribT<0.8){const u=g.ribT/0.8;c.save();c.globalAlpha=1-u;c.translate(-u*80,-h-40-u*200);c.rotate(u*4);E(c,-22,-10,24,14,-0.4,g.rib,O,3);E(c,22,-10,24,14,0.4,g.rib,O,3);C(c,0,-6,10,g.rib,O,3);c.restore()}
  if(g.step==='open'&&g.t>0.25&&!g.popped){const u=Math.min(1,(g.t-0.25)/0.7);drawItem(c,g.choice,0,-h-u*90,0.6+u*0.4,t,{noShadow:1})}
  c.restore();
  if(PT.idle>2&&(g.step==='ribbon'||g.step==='paper'))ptHint(c,x,g.step==='ribbon'?y-h-40:y-h*0.5,t)}
@@ -13492,6 +13497,307 @@ function ptBench(kind){if(!PT)return false;if(PT.scene==='pick'){PT.pick.bday=nu
  if(kind==='sing'){PT.benchLoop=true;ptScene('sing');PT.song.t=0;PT.fade=0;return true}
  PT.benchLoop=false;PT.frost='pink';for(let i=0;i<8;i++)ptDecoApply(rand(-0.6,0.6),rand(-0.5,0.5));PT.tool='strawberry';for(let i=0;i<4;i++)ptDecoApply(Math.cos(i*1.6)*0.5,Math.sin(i*1.6)*0.5);
  ptScene('cut');PT.fade=0;PT.cuts=[1,1,1,1,1];PT.explode=1;ptPlaceSlice(0,0);ptPlaceSlice(2,1);PT.cups=[0.8,0.5,0,0,0];return true}
+// ---------- GRO-51: NAIL SALON trip (Nail Salon on the Storybook Town map) ----------
+// Map: a small procedural salon baked into the map art cache (MAP_PLACES.nails, upper street between the Pet Shop and the Office).
+// Flow (all touch, big targets, little reading): pick a pet -> paint (pick a polish colour, drag the brush over each of the 4 nails;
+// coverage fills the nail, ~78% auto-completes; every nail can be a different colour; glitter polishes) -> decorate (tap a sticker then a
+// nail, or drag it on: heart, star, gem, flower + holiday gingerbread man, tree gem, candy cane, snowflake, ornament; eraser) ->
+// dry (wave the fan over the paw, sparkles) -> reveal (the pet admires the paw) -> Again / Map.
+// The paw is a soft round paw with toe beans and rounded nail CAPS (no claws). Rewards ~16-22 coins per visit. Save: optional S.nailCount only (v7).
+// Perf: salon + paw are layer()s; each nail is one small offscreen canvas painted incrementally (never redrawn per frame); sticker sprites,
+// brush/fan are cached canvases; no per-frame gradients/filters; particles via part()/cvConfetti (PART_CAP).
+TRIPS.push({id:'nails',name:'Nail Salon',unlock:true,blurb:'Paint the pets\u2019 paws!'});
+TRIP_ICON.nails='<svg class="ti" viewBox="0 0 40 40"><rect x="13" y="19" width="14" height="15" rx="4" fill="#ff8fb8" stroke="#4a3a5c" stroke-width="2.5"/><rect x="16" y="9" width="8" height="10" rx="2" fill="#c79bff" stroke="#4a3a5c" stroke-width="2.5"/><path d="M17 24q3-2 5 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+let NL=null,NL_PREV=null,NL_LM=null,NL_CARDS=null,NL_CARDS_K='';
+const NL_OL='#4a3a5c';
+const NL_COLS=[{c:'#ff5fa2'},{c:'#f0384a'},{c:'#ff9f43'},{c:'#ffd93d'},{c:'#5fd068'},{c:'#4aa8ff'},{c:'#a779ff'},{c:'#ffffff'},{c:'#f5c542',g:1},{c:'#f7a8e8',g:2}];
+const NL_TOOLS=['heart','star','gem','flower','ginger','tree','cane','snow','orn','erase'];
+const NL_STAGES=['paint','deco','dry','show'];
+const NL_NW=70,NL_NH=88,NL_GC=11,NL_GR=13,NL_CELL=7,NL_BR=18,NL_DONE=0.78,NL_MAXST=3;
+const NL_PASTEL=['#ffb3e6','#b3d9ff','#d9b3ff','#b3ffd9','#fff3b3'];
+const NL_MASK=(()=>{const m=new Uint8Array(NL_GC*NL_GR);let n=0;for(let j=0;j<NL_GR;j++)for(let i=0;i<NL_GC;i++){const x=(i+0.5-NL_GC/2)*NL_CELL,y=(j+0.5-NL_GR/2)*NL_CELL,r=26,hx=NL_NW/2-r,hy=NL_NH/2-r,dx=Math.max(Math.abs(x)-hx,0),dy=Math.max(Math.abs(y)-hy,0);if(dx*dx+dy*dy<=r*r){m[j*NL_GC+i]=1;n++}}m.total=n;return m})();
+let NL_NC=[],NL_NCK='';   // the 4 nail canvases (reused between visits)
+// ----- layout -----
+function nlL(){const W=VW||1152;if(NL_LM&&NL_LM.W===W)return NL_LM;const cx=W/2;
+ const toes=[[-170,395],[-58,342],[58,342],[170,395]].map((d,i)=>({i,tx:cx+d[0],ty:d[1],x:cx+d[0],y:d[1]-44}));
+ const sp=W<1100?62:66,px=Math.max(cx,200+sp*4.5+30);const items=a=>a.map((k,i)=>({k,x:px+(i-4.5)*sp,y:662,r:30}));
+ NL_LM={W,cx,px,sp,toes,pal:items(NL_COLS),tray:items(NL_TOOLS),next:{x:W-104,y:566,w:176,h:72},again:{x:cx-40,y:658,w:230,h:72},petX:Math.max(96,cx-390),
+  show:{x:cx+210,y:430,k:0.8}};
+ return NL_LM}
+function nlIn(b,lx,ly,pad){pad=pad||8;return Math.abs(lx-b.x)<b.w/2+pad&&Math.abs(ly-b.y)<b.h/2+pad}
+function nlSay(s,d){if(NL)NL.msg={s,t:d||2.4}}
+function nlCoins(n,x,y){if(!NL||n<=0)return;NL.coins+=n;S.coins+=n;if(typeof updCoins==='function')updCoins();if(typeof coinFly==='function')coinFly(n);if(PARTS.length<PART_CAP)floatText(x,y,'+'+n,'#e0a100');SFX.coins?SFX.coins(Math.min(n,5)):SFX.coin()}
+// ----- nail canvases -----
+function nlNailCanvases(){const kk=Math.min(SC||1,2),key=kk+'';
+ if(NL_NCK!==key||NL_NC.length<4){NL_NCK=key;for(let i=0;i<4;i++){const cv=NL_NC[i]&&NL_NC[i].cv||document.createElement('canvas');cv.width=Math.ceil((NL_NW+16)*kk);cv.height=Math.ceil((NL_NH+16)*kk);NL_NC[i]={cv,cc:cv.getContext('2d'),kk}}}
+ return NL_NC}
+function nlNailPath(c){rrp(c,-NL_NW/2,-NL_NH/2,NL_NW,NL_NH,28)}
+function nlNailTop(c){   // outline + a soft shine, drawn over the polish
+ nlNailPath(c);c.strokeStyle=NL_OL;c.lineWidth=3.2;c.stroke();
+ c.save();nlNailPath(c);c.clip();E(c,-14,-26,7,16,0.25,'rgba(255,255,255,.65)');E(c,-4,-34,3,4,0,'rgba(255,255,255,.7)');c.restore()}
+function nlSpark(c,x,y,r,col){c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*0.3:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fillStyle=col;c.fill()}
+function nlNailReset(n,i){const N=nlNailCanvases()[i],c=N.cc;c.setTransform(N.kk,0,0,N.kk,(NL_NW/2+8)*N.kk,(NL_NH/2+8)*N.kk);c.clearRect(-NL_NW/2-8,-NL_NH/2-8,NL_NW+16,NL_NH+16);
+ nlNailPath(c);c.fillStyle='#ffe9f0';c.fill();nlNailTop(c);n.cells=new Uint8Array(NL_GC*NL_GR);n.cov=0;n.done=false;n.col=-1;n.cv=N.cv}
+function nlDab(n,i,x,y){const N=nlNailCanvases()[i],c=N.cc,k=NL_COLS[NL.col];c.setTransform(N.kk,0,0,N.kk,(NL_NW/2+8)*N.kk,(NL_NH/2+8)*N.kk);
+ c.save();nlNailPath(c);c.clip();C(c,x,y,NL_BR,k.g===2?pick(NL_PASTEL):k.c);
+ if(k.g){for(let q=0;q<3;q++)nlSpark(c,x+rand(-NL_BR,NL_BR),y+rand(-NL_BR,NL_BR),rand(2,4.2),k.g===1?'#fff6c8':'#ffffff')}c.restore();nlNailTop(c);
+ let ch=0;const j0=Math.max(0,Math.floor((y-NL_BR)/NL_CELL+NL_GR/2)),j1=Math.min(NL_GR-1,Math.floor((y+NL_BR)/NL_CELL+NL_GR/2)),i0=Math.max(0,Math.floor((x-NL_BR)/NL_CELL+NL_GC/2)),i1=Math.min(NL_GC-1,Math.floor((x+NL_BR)/NL_CELL+NL_GC/2));
+ for(let b=j0;b<=j1;b++)for(let a=i0;a<=i1;a++){const id=b*NL_GC+a;if(!NL_MASK[id]||n.cells[id])continue;const cx=(a+0.5-NL_GC/2)*NL_CELL,cy=(b+0.5-NL_GR/2)*NL_CELL;if((cx-x)*(cx-x)+(cy-y)*(cy-y)<=NL_BR*NL_BR){n.cells[id]=1;n.cov++}}
+ return n.cov/NL_MASK.total}
+function nlFinishNail(n,i,ci,quiet){const N=nlNailCanvases()[i],c=N.cc,k=NL_COLS[ci];c.setTransform(N.kk,0,0,N.kk,(NL_NW/2+8)*N.kk,(NL_NH/2+8)*N.kk);
+ c.save();nlNailPath(c);c.clip();
+ if(k.g===2){const cols=NL_PASTEL;for(let b=0;b<5;b++){c.fillStyle=cols[b];c.fillRect(-NL_NW/2,-NL_NH/2+b*NL_NH/5,NL_NW,NL_NH/5+1)}}
+ else{c.fillStyle=k.c;c.fillRect(-NL_NW/2-2,-NL_NH/2-2,NL_NW+4,NL_NH+4)}
+ if(k.g){for(let q=0;q<16;q++)nlSpark(c,rand(-30,30),rand(-38,38),rand(2,5),q%3?'#ffffff':(k.g===1?'#fff0a8':'#ffd0f4'))}
+ c.restore();nlNailTop(c);n.done=true;n.col=ci;n.cov=NL_MASK.total;
+ if(!quiet){SFX.pop();const L0=nlL(),t=L0.toes[i];nlPawXf(t.x,t.y-44,(px,py)=>{if(PARTS.length<PART_CAP-12)burst('star',px,py,7,{col:k.c==='#ffffff'?'#ffd93d':k.c,vy:rand(-260,-90)})});if(NL.vp)ptCheer(NL.vp,true);nlCoins(2,t.x,t.y-150);
+  tone(660+i*110,.16,'triangle',.07,1.3)}}
+function nlPawXf(x,y,f){if(NL&&NL.scene==='show'){const s=nlL().show,L0=nlL();f(s.x+(x-L0.cx)*s.k,s.y+(y-400)*s.k)}else f(x,y)}
+// ----- trip begin / leave -----
+function beginNailsPlay(){
+ if(!TRIP)return;TRIP.phase='play';TRIP.t=0;TRIP.ball=null;TRIP.sinkies=[];
+ NL={scene:'pick',t:0,sT:0,fade:1,msg:null,idle:0,coins:0,thumbs:{},page:0,pet:NL_PREV?NL_PREV.pet:null,vp:null,col:0,tool:null,nails:[],stick:[],drag:null,brush:null,dry:0,wind:0,fan:{x:0,y:0,on:false},next:null,visits:0,spk:0,bench:0,hint:0};
+ PARTS.length=0;
+ S.trip={dest:'nails',petIds:TRIP.pets,phase:'play'};setHud();save();
+ [660,784,988,1319].forEach((f,i)=>tone(f,.12,'triangle',.05,1,i*0.11));
+}
+function nailsLeave(){if(NL)NL_PREV={pet:NL.pet};NL=null}
+function nlPetObj(){return NL&&NL.pet!=null?PETS.find(q=>q.id===NL.pet):null}
+function nlCards(){const ck=(VW||1152)+'|'+NL.page+'|'+PETS.length+'|'+(TRIP?TRIP.pets.length:0);if(NL_CARDS&&NL_CARDS_K===ck)return NL_CARDS;NL_CARDS_K=ck;return NL_CARDS=nlCards0()}
+function nlCards0(){const LM=nlL(),W=LM.W,list=ptPool(),per=10,pages=Math.max(1,Math.ceil(list.length/per)),pg=clamp(NL.page,0,pages-1);
+ const cw=Math.min(150,(W-150)/5-14),ch=Math.min(176,cw*1.18),out=[];
+ list.slice(pg*per,pg*per+per).forEach((p,i)=>{const r=Math.floor(i/5),k=i%5;out.push({p,x:LM.cx+(k-2)*(cw+16),y:322+r*(ch+18),w:cw,h:ch})});
+ return{cards:out,pages,pg,prev:{x:LM.cx-3*(cw+16)-10,y:410,w:70,h:90},next:{x:LM.cx+3*(cw+16)+10,y:410,w:70,h:90}}}
+function nlThumb(p){let t=NL.thumbs[p.id];if(!t){t=petThumb(p,96,false);NL.thumbs[p.id]=t}return t}
+function nlStart(p){   // pick -> paint
+ NL.pet=p.id;const LM=nlL();NL.vp=ptMkVp(p.id,0);const vp=NL.vp;vp.s=0.6;vp.x=vp.tx=LM.petX;vp.y=vp.ty=566;vp.dir=1;
+ NL.nails=[0,1,2,3].map(()=>({cells:null,cov:0,done:false,col:-1,cv:null}));NL.nails.forEach((n,i)=>nlNailReset(n,i));NL.stick=[];NL.col=0;NL.tool=null;NL.dry=0;NL.coins=0;NL.drag=null;NL.brush=null;
+ nlScene('paint');SFX.happy&&SFX.happy()}
+function nlScene(sc){NL.scene=sc;NL.sT=0;NL.idle=0;NL.drag=null;NL.brush=null;
+ if(sc==='paint')nlSay('Pick a colour and paint!',3);
+ else if(sc==='deco')nlSay('Add some stickers!',3);
+ else if(sc==='dry'){NL.dry=0;NL.fan.x=nlL().cx+330;NL.fan.y=470;nlSay('Wave the fan to dry!',3)}
+ else if(sc==='show')nlShow()}
+function nlShow(){const LM=nlL(),p=nlPetObj();NL.fade=0.5;nlSay('So pretty!',3.2);
+ if(NL.vp){NL.vp.s=0.8;NL.vp.x=NL.vp.tx=LM.cx-250;NL.vp.y=NL.vp.ty=596;NL.vp.dir=1;ptCheer(NL.vp,true)}
+ cvConfetti(LM.cx,300,30);burst('heart',LM.cx-250,470,6);SFX.win&&SFX.win();nlCoins(5,LM.cx-250,380);
+ if(p){p.n.fun=Math.min(100,(p.n.fun||0)+20);p.happyT=3}
+ NL.visits++;S.nailCount=(S.nailCount||0)+1;save()}
+function nlNext(){   // paint -> deco -> dry; never blocks: unpainted nails get the chosen colour
+ if(NL.scene==='paint'){NL.nails.forEach((n,i)=>{if(!n.done)nlFinishNail(n,i,NL.col,true)});SFX.tap();nlScene('deco')}
+ else if(NL.scene==='deco'){const k=Math.min(6,NL.stick.length);nlCoins(k,nlL().cx,300);SFX.tap();nlScene('dry')}}
+// ----- stickers -----
+let NL_SPR={};
+function nlSpr(k){let s=NL_SPR[k];if(s)return s;s=NL_SPR[k]=document.createElement('canvas');s.width=s.height=96;const c=s.getContext('2d');c.setTransform(2,0,0,2,0,0);const O=NL_OL;c.lineJoin='round';c.lineCap='round';
+ if(k==='heart'){heart(c,24,27,17,'#ff5f8f',O);E(c,16,16,4,6,-0.6,'rgba(255,255,255,.75)')}
+ else if(k==='star'){star(c,24,25,20,'#ffd93d',O);E(c,18,17,3,5,-0.6,'rgba(255,255,255,.75)')}
+ else if(k==='gem'){c.beginPath();[[24,5],[40,15],[40,32],[24,44],[8,32],[8,15]].forEach(p=>c.lineTo(p[0],p[1]));c.closePath();P(c,'#6fd3ff',O,3);L(c,[24,5,24,24,40,15],'#bff0ff',2.5);L(c,[24,24,8,15],'#3aa6e0',2.5);L(c,[24,24,24,44],'#3aa6e0',2.5);E(c,15,19,2.5,4,-0.5,'rgba(255,255,255,.9)')}
+ else if(k==='flower'){for(let i=0;i<5;i++){const a=i*TAU/5-Math.PI/2;C(c,24+Math.cos(a)*11,24+Math.sin(a)*11,9,'#ff9fc8',O,2.5)}C(c,24,24,8,'#ffd93d',O,2.5);C(c,22,22,2,'rgba(255,255,255,.8)')}
+ else if(k==='ginger'){const B='#c98a4b';const sh=[['c',24,12,8.5],['r',16,19,16,17,7],['r',3,20,42,9,4.5],['r',15,31,8,14,4],['r',25,31,8,14,4]];
+  for(let pass=0;pass<2;pass++)for(const q of sh){if(q[0]==='c'){c.beginPath();c.arc(q[1],q[2],q[3],0,TAU)}else rrp(c,q[1],q[2],q[3],q[4],q[5]);if(pass===0){c.strokeStyle=O;c.lineWidth=6;c.stroke()}else{c.fillStyle=B;c.fill()}}
+  C(c,21,11,1.4,'#fff');C(c,27,11,1.4,'#fff');c.beginPath();c.arc(24,14,3,0.2,Math.PI-0.2);c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke();
+  C(c,24,24,2,'#ff4d5e');C(c,24,30,2,'#5fd068');L(c,[5,24,5,25],'#fff',2.4);L(c,[43,24,43,25],'#fff',2.4);L(c,[16,45,19,45],'#fff',2.2);L(c,[29,45,32,45],'#fff',2.2)}
+ else if(k==='tree'){for(const q of[[24,5,15,17],[24,14,19,26],[24,24,23,36]]){c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]+q[2],q[3]);c.lineTo(q[0]-q[2],q[3]);c.closePath();P(c,'#3fae5a',O,2.8)}
+  RR(c,21,36,6,8,1.5,'#9a6644',O,2.2);star(c,24,5,5.5,'#ffd93d',O);C(c,18,25,2.6,'#ff4d5e');C(c,30,32,2.6,'#6fd3ff');C(c,22,16,2,'#ffd93d');C(c,29,24,2,'#ff9fc8');C(c,17,33,2.2,'#ffd93d')}
+ else if(k==='cane'){const path=()=>{c.beginPath();c.moveTo(18,44);c.lineTo(18,17);c.arc(27,17,9,Math.PI,0);c.lineTo(36,22)};
+  path();c.strokeStyle=O;c.lineWidth=12;c.stroke();path();c.strokeStyle='#fff';c.lineWidth=7.5;c.stroke();path();c.strokeStyle='#ff4d5e';c.lineWidth=7.5;c.setLineDash([4.5,5.5]);c.stroke();c.setLineDash([])}
+ else if(k==='snow'){for(let i=0;i<3;i++){const a=i*Math.PI/3,dx=Math.cos(a)*19,dy=Math.sin(a)*19;L(c,[24-dx,24-dy,24+dx,24+dy],'#7fb8e6',7)}
+  for(let i=0;i<3;i++){const a=i*Math.PI/3,dx=Math.cos(a)*19,dy=Math.sin(a)*19;L(c,[24-dx,24-dy,24+dx,24+dy],'#fff',3.6)}
+  for(let i=0;i<6;i++){const a=i*Math.PI/3,bx=24+Math.cos(a)*12,by=24+Math.sin(a)*12;for(const d of[-0.7,0.7])L(c,[bx,by,bx+Math.cos(a+d)*6,by+Math.sin(a+d)*6],'#fff',2.4)}C(c,24,24,3.2,'#bfe6ff','#7fb8e6',1.6)}
+ else if(k==='orn'){C(c,24,29,15,'#ff4d5e',O,3);c.save();c.beginPath();c.arc(24,29,13.5,0,TAU);c.clip();L(c,[8,25,40,25],'#ffd93d',3.4);L(c,[8,33,40,33],'#ffd93d',3.4);c.restore();RR(c,19,10,10,7,2,'#f5c542',O,2.4);c.beginPath();c.arc(24,8,4,Math.PI,0);c.strokeStyle=O;c.lineWidth=2.4;c.stroke();E(c,18,22,3,5.5,-0.6,'rgba(255,255,255,.8)')}
+ else if(k==='erase'){RR(c,8,15,32,20,7,'#ffb3c7',O,3);L(c,[24,15,24,35],O,2.4);RR(c,8,15,16,20,7,'#fff',O,3)}
+ return s}
+function nlNailAt(lx,ly,pad){const LM=nlL();let best=-1,bd=1e9;for(const t of LM.toes){const dx=Math.abs(lx-t.x),dy=Math.abs(ly-t.y);if(dx<NL_NW/2+(pad||14)&&dy<NL_NH/2+(pad||14)){const d=dx*dx+dy*dy;if(d<bd){bd=d;best=t.i}}}return best}
+function nlPlace(k,lx,ly){const i=nlNailAt(lx,ly,16);if(i<0)return false;const t=nlL().toes[i];
+ if(k==='erase'){let bi=-1,bd=1e9;NL.stick.forEach((s,j)=>{if(s.n!==i)return;const d=Math.hypot(t.x+s.u-lx,t.y+s.v-ly);if(d<bd){bd=d;bi=j}});if(bi>=0&&bd<34){NL.stick.splice(bi,1);SFX.pop();return true}return false}
+ const u=clamp(lx-t.x,-13,13),v=clamp(ly-t.y,-20,20);let cnt=0,first=-1;NL.stick.forEach((s,j)=>{if(s.n===i){cnt++;if(first<0)first=j}});if(cnt>=NL_MAXST&&first>=0)NL.stick.splice(first,1);
+ NL.stick.push({k,n:i,u,v,r:rand(-0.3,0.3),a:0});SFX.pop();tone(880,.08,'sine',.06,1.4);nlPawXf(t.x+u,t.y+v,(px,py)=>{if(PARTS.length<PART_CAP-6)burst('star',px,py,4,{vy:rand(-200,-60),life:0.7,max:0.7,s:0.5})});if(NL.vp&&Math.random()<0.5)ptCheer(NL.vp,false);return true}
+// ----- update -----
+function updateNails(dt){
+ if(!NL)return;NL.t+=dt;NL.sT+=dt;NL.idle+=dt;if(NL.fade>0)NL.fade=Math.max(0,NL.fade-dt*2.2);if(NL.msg)NL.msg.t-=dt;
+ if(NL.next){NL.next.t-=dt;if(NL.next.t<=0){const n=NL.next.sc;NL.next=null;nlScene(n);return}}
+ const vp=NL.vp;if(vp){if(vp.hop>0||vp.jv>0){vp.jv-=1500*dt;vp.hop=Math.max(0,vp.hop+vp.jv*dt);if(vp.hop<=0){vp.hop=0;vp.jv=0}}vp.happy=Math.max(0,vp.happy-dt);if(vp.fx){vp.fxT+=dt;if(vp.fxT>1.3)vp.fx=null}}
+ const sc=NL.scene;if(sc==='pick')return;
+ const LM=nlL();
+ if(sc==='paint'&&NL.bench){const n=NL.nails[3],u=NL.t*5.2,vv=(((NL.t*0.9)%1)-0.5)*72;if(n.done)nlNailReset(n,3);nlDab(n,3,Math.sin(u)*26,vv);if(n.cov/NL_MASK.total>0.7)nlNailReset(n,3);NL.brush={x:LM.toes[3].x+Math.sin(u)*26,y:LM.toes[3].y-44+vv,n:3}}
+ if(sc==='dry'){if(NL.wind>0)NL.wind-=dt;
+  if(!NL.fan.on){NL.fan.x+=(LM.cx+330-NL.fan.x)*Math.min(1,dt*3);NL.fan.y=470+Math.sin(NL.t*3)*8}
+  if(NL.idle>5&&!NL.next)NL.dry=Math.min(1,NL.dry+dt*0.14);
+  if(NL.dry>=1&&!NL.next){NL.next={sc:'show',t:1.0};nlCoins(3,LM.cx,300);nlSay('All dry!',1.2);SFX.magic&&SFX.magic();burst('star',LM.cx,400,10)}}
+ else if(sc==='show'){NL.spk-=dt;if(NL.spk<=0){NL.spk=0.16;const s=LM.show,t=LM.toes[Math.floor(Math.random()*4)];part('star',s.x+(t.x-LM.cx)*s.k+rand(-30,30),s.y+(t.y-44-400)*s.k+rand(-30,30),{vx:rand(-20,20),vy:rand(-60,-20),life:0.9,max:0.9,s:0.6,col:pick(['#fff','#ffd93d','#ff9fc8','#9fd8ff'])})}
+  if(vp&&NL.sT>1.5&&NL.sT%2.2<dt){vp.happy=1;if(vp.hop<=0){vp.hop=0.1;vp.jv=300}}}
+ else if(NL.scene==='deco'||sc==='paint'){   // glitter twinkles
+  if(Math.random()<dt*2.5&&PARTS.length<PART_CAP-40){const g=NL.nails.filter(n=>n.done&&NL_COLS[n.col].g);if(g.length){const n=g[Math.floor(Math.random()*g.length)],t=LM.toes[NL.nails.indexOf(n)];part('star',t.x+rand(-26,26),t.y-44+rand(-34,34),{vx:0,vy:-15,life:0.6,max:0.6,s:0.4,col:'#fff'})}}}
+ for(const s of NL.stick)if(s.a<1)s.a=Math.min(1,s.a+dt*4);
+}
+// ----- input -----
+function nlPaintAt(lx,ly,first){const LM=nlL(),B=NL.brush;if(!B)return;
+ const i=nlNailAt(lx,ly,10);B.x=lx;B.y=ly;if(i<0)return;const n=NL.nails[i],t=LM.toes[i];
+ if(n.done){if(first&&n.col!==NL.col){nlNailReset(n,i);B.n=i}else return}
+ const x=clamp(lx-t.x,-NL_NW/2-6,NL_NW/2+6),y=clamp(ly-t.y,-NL_NH/2-6,NL_NH/2+6),f=nlDab(n,i,x,y);
+ if(NL.t-(B.snd||0)>0.12){B.snd=NL.t;tone(520+rand(0,200),.05,'sine',.025,1)}
+ if(f>=NL_DONE&&!n.done){nlFinishNail(n,i,NL.col);if(NL.nails.every(q=>q.done)){nlSay('All nails done! Tap Next',3);NL.idle=0}}}
+function nlDown(lx,ly){
+ if(!NL||NL.fade>0.35)return;NL.idle=0;const LM=nlL(),sc=NL.scene;
+ if(sc==='pick'){const cd=nlCards();
+  if(cd.pages>1){if(nlIn(cd.prev,lx,ly)&&cd.pg>0){NL.page--;SFX.tap();return}if(nlIn(cd.next,lx,ly)&&cd.pg<cd.pages-1){NL.page++;SFX.tap();return}}
+  for(const k of cd.cards)if(nlIn(k,lx,ly,6)){SFX.tap();nlStart(k.p);return}return}
+ if(sc==='paint'){
+  for(let i=0;i<NL_COLS.length;i++){const q=LM.pal[i];if(Math.hypot(lx-q.x,ly-q.y)<q.r+10){NL.col=i;SFX.tap();tone(600+i*40,.08,'sine',.06,1.3);return}}
+  if(nlIn(LM.next,lx,ly,10)&&NL.nails.some(n=>n.done)){nlNext();return}
+  if(NL.vp&&Math.abs(lx-NL.vp.x)<50&&ly>NL.vp.y-170&&ly<NL.vp.y+16){ptCheer(NL.vp,true);SFX.squeak&&SFX.squeak(1.1);return}
+  NL.brush={x:lx,y:ly,n:-1};nlPaintAt(lx,ly,true);return}
+ if(sc==='deco'){
+  for(const q of LM.tray)if(Math.hypot(lx-q.x,ly-q.y)<q.r+10){NL.tool=q.k;NL.drag={k:q.k,x:lx,y:ly,sx:lx,sy:ly,moved:false};SFX.tap();return}
+  if(nlIn(LM.next,lx,ly,10)){nlNext();return}
+  if(NL.tool&&nlPlace(NL.tool,lx,ly))return;
+  if(NL.vp&&Math.abs(lx-NL.vp.x)<50&&ly>NL.vp.y-170&&ly<NL.vp.y+16){ptCheer(NL.vp,true)}return}
+ if(sc==='dry'){NL.fan.on=true;NL.fan.x=lx;NL.fan.y=ly;NL.drag={x:lx,y:ly,fan:true};if(ly>230&&ly<600&&Math.abs(lx-LM.cx)<290)nlBlow(0.1);return}
+ if(sc==='show'){if(NL.sT>1&&nlIn(LM.again,lx,ly,10)){SFX.tap();nlAgain();return}
+  if(NL.vp&&Math.abs(lx-NL.vp.x)<70&&ly>NL.vp.y-230&&ly<NL.vp.y+16){ptCheer(NL.vp,true);SFX.squeak&&SFX.squeak(1.1)}}}
+function nlBlow(a){if(NL.dry>=1)return;NL.dry=Math.min(1,NL.dry+a);NL.wind=0.35;if(Math.random()<0.5&&PARTS.length<PART_CAP-20)part('star',NL.fan.x-40+rand(-30,30),NL.fan.y+rand(-30,30),{vx:rand(-160,-40),vy:rand(-60,30),life:0.7,max:0.7,s:0.5,col:pick(['#fff','#9fd8ff','#ffd0f4'])})}
+function nlMove(lx,ly){if(!NL)return;const sc=NL.scene;
+ if(sc==='paint'&&NL.brush){const B=NL.brush,x0=B.x,y0=B.y,d=Math.hypot(lx-x0,ly-y0),st=Math.max(1,Math.ceil(d/8));for(let s=1;s<=st;s++)nlPaintAt(x0+(lx-x0)*s/st,y0+(ly-y0)*s/st,false);NL.idle=0}
+ else if(sc==='deco'&&NL.drag){const d=NL.drag;d.x=lx;d.y=ly;if(Math.hypot(lx-d.sx,ly-d.sy)>12)d.moved=true;NL.idle=0}
+ else if(sc==='dry'&&NL.drag){const d=NL.drag,dist=Math.hypot(lx-d.x,ly-d.y);NL.fan.x=lx;NL.fan.y=ly;NL.idle=0;
+  if(ly>200&&ly<620&&Math.abs(lx-nlL().cx)<300&&dist>2)nlBlow(Math.min(0.06,dist/1100));d.x=lx;d.y=ly}}
+function nlUp(lx,ly){if(!NL)return;const d=NL.drag;NL.drag=null;NL.brush=null;NL.fan.on=false;
+ if(NL.scene==='deco'&&d&&d.k&&d.moved)nlPlace(d.k,lx,ly)}
+function nlAgain(){NL.scene='pick';NL.sT=0;NL.fade=0.6;NL.msg=null;NL.vp=null;NL.nails=[];NL.stick=[];NL.coins=0;PARTS.length=0;NL.page=0}
+// ===== drawing =====
+function nlBottle(c,x,y,col,s){c.save();c.translate(x,y);c.scale(s,s);RR(c,-9,-26,18,26,6,col,NL_OL,2.5);RR(c,-5,-36,10,11,3,'#4a3a5c');E(c,-3,-17,2,5,0,'rgba(255,255,255,.7)');c.restore()}
+function nlBgStatic(c,W){const O=NL_OL,cx=W/2;
+ c.fillStyle='#f6ebff';c.fillRect(-10,-10,W+20,470);c.fillStyle='#ecdcfb';for(let k=0;k<W+40;k+=72)c.fillRect(k,0,36,460);
+ RR(c,-10,432,W+20,32,6,'#fff','#d9c2ee',2.5);
+ c.fillStyle='#fff3f9';c.fillRect(-10,462,W+20,H-455);c.fillStyle='#f8dcec';for(let y=462,r=0;y<H;y+=58,r++)for(let x=-10+(r%2)*58;x<W+10;x+=116)c.fillRect(x,y,58,58);
+ // banner
+ const bw=Math.min(440,W*0.42);RR(c,cx-bw/2,28,bw,56,28,'#c79bff','#fff',6);T(c,'NAIL SALON',cx,57,Math.min(34,bw/10),'#fff','#8f5bd6');
+ star(c,cx-bw/2-14,40,14,'#ffd93d','#fff',0.2);star(c,cx+bw/2+14,40,14,'#ffd93d','#fff',-0.2);
+ // shelves of polish bottles
+ const cols=['#ff5fa2','#a779ff','#4aa8ff','#5fd068','#ffd93d','#ff9f43','#f0384a'];
+ for(const sx of[24,W-196]){RR(c,sx,262,172,12,5,'#d9a66b',O,3);for(let i=0;i<5;i++)nlBottle(c,sx+20+i*33,262,cols[(i+(sx>W/2?2:0))%7],1);RR(c,sx,168,172,12,5,'#d9a66b',O,3);for(let i=0;i<5;i++)nlBottle(c,sx+20+i*33,168,cols[(i+(sx>W/2?4:1))%7],0.9)}
+ // round window / heart sign (decor between shelves and banner)
+ heart(c,cx-W*0.33,140,22,'#ffb3d1','#fff');heart(c,cx+W*0.33,140,22,'#ffb3d1','#fff')}
+function nlPawStatic(c,LM,fur){const O=NL_OL,cx=LM.cx,ol=shade(fur,-0.42),hi=shade(fur,0.4);
+ // manicure towel
+ RR(c,cx-300,540,600,260,46,'#ffd1e3',O,3.5);c.save();rrp(c,cx-300,540,600,260,46);c.clip();c.fillStyle='rgba(255,255,255,.55)';for(let k=0;k<7;k++)c.fillRect(cx-300+k*92,540,34,260);c.restore();RR(c,cx-300,540,600,260,46,null,O,3.5);
+ const shapes=[['r',cx-125,520,250,300,64],['e',cx,495,262,165]];for(const t of LM.toes)shapes.push(['e',t.tx,t.ty,55,90]);
+ const trace=(q)=>{if(q[0]==='r')rrp(c,q[1],q[2],q[3],q[4],q[5]);else{c.beginPath();c.ellipse(q[1],q[2],q[3],q[4],0,0,TAU)}};
+ c.lineJoin='round';for(const q of shapes){trace(q);c.strokeStyle=ol;c.lineWidth=11;c.stroke()}
+ for(const q of shapes){trace(q);c.fillStyle=fur;c.fill()}
+ E(c,cx,520,222,118,0,hi,null);c.globalAlpha=0.45;for(const t of LM.toes)E(c,t.tx,t.ty+26,40,56,0,hi);c.globalAlpha=1;
+ // little fur notches between the toes
+ for(let i=0;i<3;i++){const a=LM.toes[i],b=LM.toes[i+1],jx=(a.tx+b.tx)/2,jy=Math.max(a.ty,b.ty)+22;L(c,[jx,jy-8,jx,jy+30],ol,4.5)}
+ // soft pads: palm pad (3 lobes + base) and a toe bean on every toe
+ const pad='#ff9fba',pe='#e0708f',pads=[['e',cx,540,112,68],['e',cx-66,490,40,33],['e',cx,476,41,35],['e',cx+66,490,40,33]];
+ for(const q of pads){c.beginPath();c.ellipse(q[1],q[2],q[3],q[4],0,0,TAU);c.strokeStyle=pe;c.lineWidth=8;c.stroke()}
+ for(const q of pads){c.beginPath();c.ellipse(q[1],q[2],q[3],q[4],0,0,TAU);c.fillStyle=pad;c.fill()}
+ E(c,cx-34,520,26,12,-0.4,'rgba(255,255,255,.45)');
+ for(const t of LM.toes){E(c,t.tx,t.ty+48,29,21,0,pad,pe,4);E(c,t.tx-8,t.ty+42,8,4.5,-0.3,'rgba(255,255,255,.5)')}}
+function nlPalStatic(c,W,mode,sel){const LM=nlL(),O=NL_OL,a=mode==='pal'?LM.pal:LM.tray;
+ RR(c,LM.px-5*LM.sp,622,10*LM.sp,80,34,'rgba(255,255,255,.93)','#c79bff',4);
+ a.forEach((q,i)=>{const on=mode==='pal'?sel===i:sel===q.k;
+  if(mode==='pal'){const k=NL_COLS[i];if(on)C(c,q.x,q.y,q.r+6,'#fff','#ff6f9c',5);C(c,q.x,q.y,q.r-2,k.g===2?'#ffd0f4':k.c,O,3);
+   if(k.g===2){c.save();c.beginPath();c.arc(q.x,q.y,q.r-3,0,TAU);c.clip();NL_PASTEL.forEach((pc,b)=>{c.fillStyle=pc;c.fillRect(q.x-30,q.y-30+b*12,60,13)});c.restore()}
+   if(k.g){nlSpark(c,q.x-8,q.y-6,7,'#fff');nlSpark(c,q.x+9,q.y+7,5,'#fff');nlSpark(c,q.x+7,q.y-11,3.5,'#fff')}
+   E(c,q.x-9,q.y-12,6,3.6,-0.5,'rgba(255,255,255,.7)')}
+  else{C(c,q.x,q.y,q.r,on?'#ffe3ef':'#fff',on?'#ff6f9c':'#e3d6ee',on?5:3);c.drawImage(nlSpr(q.k),q.x-26,q.y-26,52,52)}})}
+function nlProgStatic(c,W,idx){const x0=W*0.5-1.5*58,y=112;
+ for(let i=0;i<4;i++){const x=x0+i*58,on=i===idx,dn=i<idx;C(c,x,y,on?25:20,on?'#c79bff':dn?'#b6ebc0':'#fff',NL_OL,2.5);const col=on?'#fff':NL_OL,k=on?1.1:0.9;c.save();c.translate(x,y);c.scale(k,k);
+  if(i===0){L(c,[-7,8,7,-8],col,4);C(c,8,-9,4.5,col)}
+  else if(i===1){star(c,0,0,11,col,null)}
+  else if(i===2){c.beginPath();c.moveTo(0,8);c.arc(0,8,16,-Math.PI*0.85,-Math.PI*0.15);c.closePath();c.fillStyle=col;c.fill();L(c,[0,8,0,-4],col,0.1)}
+  else nlSpark(c,0,0,12,col);
+  c.restore();if(dn)T(c,'\u2713',x+14,y-14,14,'#2fa86a')}}
+function nlPickStatic(c,W){const O=NL_OL,LM=nlL(),cd=nlCards();
+ RR(c,W*0.05,148,W*0.9,470,34,'rgba(255,255,255,.94)','#c79bff',5);
+ // a little paw print + title
+ const px=LM.cx-170,py=196;E(c,px,py+6,13,10,0,'#ff9fba');for(const d of[[-14,-8],[-5,-15],[5,-15],[14,-8]])E(c,px+d[0],py+d[1],5,6.5,0,'#ff9fba');
+ T(c,'Whose paws?',LM.cx+20,198,34,'#8f5bd6');
+ for(const k of cd.cards){const p=k.p;RR(c,k.x-k.w/2,k.y-k.h/2+5,k.w,k.h,22,'rgba(74,58,92,.14)');RR(c,k.x-k.w/2,k.y-k.h/2,k.w,k.h,22,'#fff','#e3d6ee',3);
+  const ts=Math.min(k.w-14,120);c.drawImage(nlThumb(p),k.x-ts/2,k.y-k.h/2+6,ts,ts);T(c,p.name.length>9?p.name.slice(0,8)+'\u2026':p.name,k.x,k.y+k.h/2-20,17,'#5b3f6b')}
+ if(cd.pages>1){for(const[b,s,ok]of[[cd.prev,'\u25C0',cd.pg>0],[cd.next,'\u25B6',cd.pg<cd.pages-1]]){RR(c,b.x-b.w/2,b.y-b.h/2,b.w,b.h,22,ok?'#f0e3ff':'#f6f2f8',O,3);T(c,s,b.x,b.y+1,30,ok?'#8f5bd6':'#d8cfe0')}}}
+let NL_BRUSH=null,NL_FAN=null,NL_GLOSS=null;
+function nlDrawBrush(c,x,y,col){   // tip at (x,y); handle leans up-right
+ c.save();c.translate(x,y);c.rotate(0.55);RR(c,-5,-86,10,58,5,'#ff9fba',NL_OL,2.5);RR(c,-7,-34,14,12,3,'#d9d2e6',NL_OL,2.5);c.beginPath();c.moveTo(-6,-24);c.lineTo(6,-24);c.lineTo(3,2);c.lineTo(-3,2);c.closePath();P(c,col,NL_OL,2.5);c.restore()}
+function nlFanSpr(){if(NL_FAN)return NL_FAN;const f=NL_FAN=document.createElement('canvas');f.width=150;f.height=170;const c=f.getContext('2d');c.setTransform(2,0,0,2,0,0);c.lineJoin='round';const O=NL_OL;
+ RR(c,32,52,10,28,5,'#ff9fba',O,3);const cols=['#ff9fc8','#fff','#c79bff','#fff','#9fd8ff'];
+ for(let i=0;i<5;i++){c.beginPath();c.moveTo(37,54);c.arc(37,54,48,-Math.PI*0.9+i*Math.PI*0.16,-Math.PI*0.9+(i+1)*Math.PI*0.16);c.closePath();P(c,cols[i],O,2.5)}
+ heart(c,37,22,6,'#ff5f8f',null);return f}
+function nlGlossSpr(){if(NL_GLOSS)return NL_GLOSS;const g=NL_GLOSS=document.createElement('canvas');g.width=Math.ceil((NL_NW+16)*2);g.height=Math.ceil((NL_NH+16)*2);const c=g.getContext('2d');c.setTransform(2,0,0,2,(NL_NW/2+8)*2,(NL_NH/2+8)*2);c.save();nlNailPath(c);c.clip();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.moveTo(-40,-10);c.lineTo(-10,-50);c.lineTo(10,-50);c.lineTo(-24,10);c.closePath();c.fill();c.beginPath();c.moveTo(6,24);c.lineTo(30,-10);c.lineTo(40,-10);c.lineTo(14,34);c.closePath();c.fill();c.restore();return g}
+function nlDrawPet(c,vp,t){const p=nlPetObj();if(!p)return;const o=vp.o,s=vp.s,x=vp.x;
+ E(c,x,vp.y+2,40*s,10*s,0,'rgba(40,30,60,.2)');
+ o.t=t;o.dir=vp.dir;o.walk=false;o.walkPh=0;o.happy=vp.happy>0;o.jump=vp.hop;o.jv=vp.jv;o.blink=p.blink>0;o.fx=vp.fx;o.fxT=vp.fxT;
+ drawPet(c,p,x,vp.y-vp.hop*0.6,s,o)}
+function nlDrawNails(c,LM,t,dryA){const SW=NL_NW/2+8,SH=NL_NH/2+8;
+ for(let i=0;i<4;i++){const n=NL.nails[i],tt=LM.toes[i];if(!n||!n.cv)continue;c.drawImage(n.cv,tt.x-SW,tt.y-44-SH,SW*2,SH*2);
+  if(dryA>0){c.globalAlpha=dryA*(0.55+0.45*Math.sin(t*5+i));c.drawImage(nlGlossSpr(),tt.x-SW,tt.y-44-SH,SW*2,SH*2);c.globalAlpha=1}}
+ for(const s of NL.stick){const tt=LM.toes[s.n],a=s.a,sc=0.82*(a<1?1+0.4*Math.sin(a*Math.PI):1);c.save();c.translate(tt.x+s.u,tt.y-44+s.v);c.rotate(s.r);c.scale(sc,sc);c.drawImage(nlSpr(s.k),-24,-24,48,48);c.restore()}}
+function drawNails(c,t){
+ if(!NL){beginNailsPlay();if(!NL)return}
+ const LM=nlL(),W=LM.W,sc=NL.scene,fs=document.fonts?document.fonts.status:'';
+ layer(c,'nlBg',W+'|'+fs,0,0,W,H,c=>nlBgStatic(c,W));
+ if(sc==='pick'){layer(c,'nlPick',W+'|'+NL.page+'|'+PETS.length+'|'+fs,0,140,W,490,c=>nlPickStatic(c,W));
+  if(NL.idle>2.5){const cd=nlCards();if(cd.cards[0])ptHint(c,cd.cards[0].x,cd.cards[0].y,t)}}
+ else{const p=nlPetObj(),fur=p?(p.col||(SP[p.sp]&&SP[p.sp].col)||'#f5c28a'):'#f5c28a';
+  const show=sc==='show',S0=LM.show;
+  if(NL.vp&&!show)nlDrawPet(c,NL.vp,t);
+  c.save();if(show){c.translate(S0.x,S0.y);c.scale(S0.k,S0.k);c.translate(-LM.cx,-400)}
+  layer(c,show?'nlPawS':'nlPaw',W+'|'+fur,0,230,W,500,c=>nlPawStatic(c,LM,fur));
+  nlDrawNails(c,LM,t,sc==='dry'?1-NL.dry:0);
+  if(sc==='paint'){for(let i=0;i<4;i++){const n=NL.nails[i];if(n&&!n.done&&n.cov>0){const tt=LM.toes[i],f=n.cov/NL_MASK.total/NL_DONE;c.beginPath();c.arc(tt.x,tt.y-44-NL_NH/2-14,11,-Math.PI/2,-Math.PI/2+TAU*Math.min(1,f));c.strokeStyle='#5fd068';c.lineWidth=6;c.stroke();C(c,tt.x,tt.y-44-NL_NH/2-14,13,null,NL_OL,2)}}}
+  c.restore();
+  if(show&&NL.vp)nlDrawPet(c,NL.vp,t);
+  if(sc==='paint'||sc==='deco'){layer(c,'nlPal',W+'|'+sc+'|'+(sc==='paint'?NL.col:NL.tool)+'|'+fs,0,610,W,110,c=>nlPalStatic(c,W,sc==='paint'?'pal':'tray',sc==='paint'?NL.col:NL.tool));
+   const ready=sc==='deco'||NL.nails.some(n=>n.done);if(ready){ptBtn(c,LM.next,'Next \u203A','#57c46a',t);if(NL.idle>3&&(sc==='deco'||NL.nails.every(n=>n.done)))ptHint(c,LM.next.x,LM.next.y,t)}
+   if(sc==='paint'&&NL.idle>3&&!NL.nails.some(n=>n.done)){const tt=LM.toes[1];ptHint(c,tt.x,tt.y-44,t)}
+   if(sc==='deco'&&NL.idle>3&&!NL.stick.length){const q=LM.tray[0];ptHint(c,q.x,q.y,t)}}
+  if(sc==='paint'&&NL.brush&&(NL.drag===null))nlDrawBrush(c,NL.brush.x,NL.brush.y,NL_COLS[NL.col].g===2?'#f7a8e8':NL_COLS[NL.col].c);
+  if(sc==='deco'&&NL.drag&&NL.drag.moved)c.drawImage(nlSpr(NL.drag.k),NL.drag.x-34,NL.drag.y-34,68,68);
+  if(sc==='dry'){RR(c,LM.cx-170,646,340,26,13,'rgba(255,255,255,.9)','#c79bff',3);RR(c,LM.cx-166,650,Math.max(18,332*NL.dry),18,9,'#9fd8ff');
+   const fx=NL.fan.x,fy=NL.fan.y;c.save();c.translate(fx,fy);c.rotate(-0.5+Math.sin(NL.t*(NL.wind>0?16:3))*(NL.wind>0?0.35:0.08));c.drawImage(nlFanSpr(),-37,-60,75,85);c.restore();
+   if(NL.wind>0){c.globalAlpha=Math.min(1,NL.wind*3);for(let i=0;i<3;i++)L(c,[fx-60-i*6,fy-18+i*18,fx-120-i*10,fy-24+i*18+Math.sin(NL.t*20+i)*5],'#bfe6ff',4);c.globalAlpha=1}
+   if(NL.idle>3&&NL.dry<0.05)ptHint(c,LM.cx,420,t)}
+  if(show&&NL.sT>1)ptBtn(c,LM.again,'Again \u21BB','#ff8f4a',t)}
+ drawParts(c,PARTS);if(typeof drawCvConfetti==='function')drawCvConfetti(c);c.globalAlpha=1;
+ if(sc!=='pick')layer(c,'nlProg',W+'|'+NL_STAGES.indexOf(sc)+'|'+fs,0,80,W,64,c=>nlProgStatic(c,W,NL_STAGES.indexOf(sc)));
+ if(NL.msg&&NL.msg.t>0){c.save();c.globalAlpha=Math.min(1,NL.msg.t*2);const w=Math.min(W*0.6,NL.msg.s.length*13+70);RR(c,W*0.5-w/2,156,w,48,22,'#fff',NL_OL,3);T(c,NL.msg.s,W*0.5,181,22,'#8f5bd6');c.restore()}
+ if(NL.fade>0){c.fillStyle='rgba(246,235,255,'+Math.min(1,NL.fade*1.4)+')';c.fillRect(-10,-10,W+20,H+20)}
+}
+TRIP_MODS.nails={begin:beginNailsPlay,update:updateNails,draw:drawNails,down:nlDown,move:nlMove,up:nlUp,leave:nailsLeave};
+// ----- the Nail Salon on the town map (baked once into the cached map art, like the Party Hall) -----
+MAP_DRAW.nails=function(c,x,y){const O=MAP_OL;
+ E(c,x+2,y+68,84,11,0,'rgba(60,80,40,.25)');
+ RR(c,x-66,y-30,132,96,8,'#c9f2e0',O,3.5);c.save();rrp(c,x-66,y-30,132,96,8);c.clip();for(let k=0;k<7;k++){c.fillStyle='rgba(255,255,255,.45)';c.fillRect(x-66+k*20,y-30,9,96)}c.restore();RR(c,x-66,y-30,132,96,8,null,O,3.5);
+ // roof with the NAILS sign
+ c.beginPath();c.moveTo(x-78,y-27);c.lineTo(x-62,y-68);c.lineTo(x+62,y-68);c.lineTo(x+78,y-27);c.closePath();P(c,'#ff8fb8',O,3.5);
+ T(c,'NAILS',x,y-48,22,'#fff','#c24d84',null,5);
+ for(const sx of[-1,1]){const bx=x+sx*58,by=y-42;RR(c,bx-6,by-4,12,16,4,sx<0?'#a779ff':'#4aa8ff',O,2);RR(c,bx-3,by-11,6,8,2,O)}
+ // scalloped awning
+ for(let k=0;k<6;k++){const ax=x-72+k*24;c.beginPath();c.moveTo(ax,y-27);c.lineTo(ax+24,y-27);c.lineTo(ax+24,y-21);c.arc(ax+12,y-21,12,0,Math.PI);c.closePath();P(c,k%2?'#fff':'#c79bff','#9f78d6',1.8)}
+ // windows with polish bottles on little shelves
+ for(const wx of[x-44,x+44]){RR(c,wx-20,y-4,40,38,8,'#d9f1ff',O,3);L(c,[wx-17,y+20,wx+17,y+20],'#d9a66b',3);const cl=wx<x?['#ff5fa2','#a779ff','#ffd93d']:['#5fd068','#f0384a','#4aa8ff'];cl.forEach((cc,i)=>{RR(c,wx-15+i*12,y+8,9,12,3,cc,O,1.6)})}
+ // arched door with a heart paw print
+ c.beginPath();c.moveTo(x-17,y+66);c.lineTo(x-17,y+22);c.arc(x,y+22,17,Math.PI,0);c.lineTo(x+17,y+66);c.closePath();P(c,'#d9b8ff',O,3);
+ E(c,x,y+37,7,5.5,0,'#ff9fba');for(const d of[[-8,-1],[-3,-8],[3,-8],[8,-1]])E(c,x+d[0],y+31+d[1]+4,2.6,3.2,0,'#ff9fba');C(c,x+10,y+48,2.4,'#ffd93d');
+ // flower pots
+ for(const px of[x-76,x+76]){RR(c,px-9,y+50,18,14,3,'#ff9f43',O,2);for(let i=0;i<3;i++)C(c,px-7+i*7,y+44-(i%2)*4,6,['#ff9fc8','#ffd93d','#ff8fb8'][i],O,1.6)}};
+// ----- test hooks (screen coordinates from logical ones; no gameplay use) -----
+function nlScr(x,y){const k=SC/(DPR||1);return{x:x*k,y:y*k}}
+function nlPoint(n,i){const LM=nlL();
+ if(n==='card'){const k=nlCards().cards[i||0];return k?nlScr(k.x,k.y):null}
+ if(n==='pal')return nlScr(LM.pal[i].x,LM.pal[i].y);if(n==='tool')return nlScr(LM.tray[i].x,LM.tray[i].y);
+ if(n==='next')return nlScr(LM.next.x,LM.next.y);if(n==='again')return nlScr(LM.again.x,LM.again.y);
+ if(n==='nail'){const t=LM.toes[i];return nlScr(t.x,t.y)}
+ if(n==='nailAt'){const t=LM.toes[i[0]];return nlScr(t.x+i[1],t.y+i[2])}   // [nail, du, dv]
+ if(n==='fan')return nlScr(NL.fan.x,NL.fan.y);if(n==='paw')return nlScr(LM.cx,420);
+ return null}
+function nlState(){if(!NL)return null;return{scene:NL.scene,pet:NL.pet,col:NL.col,tool:NL.tool,nails:NL.nails.map(n=>n.done?'done':Math.round(100*n.cov/NL_MASK.total)/100),cols:NL.nails.map(n=>n.col),stick:NL.stick.length,sticks:NL.stick.map(s=>s.k+'@'+s.n),dry:Math.round(NL.dry*100)/100,coins:NL.coins,visits:NL.visits,pets:ptPool().length}}
+function nlBench(kind){if(!NL)return false;if(NL.scene==='pick'){const p=ptPool()[0];nlStart(p)}NL.fade=0;
+ const L0=nlL();
+ if(kind==='paint'){NL.col=8;nlFinishNail(NL.nails[0],0,8,true);NL.col=5;nlFinishNail(NL.nails[1],1,5,true);NL.col=9;nlFinishNail(NL.nails[2],2,9,true);NL.col=0;NL.bench=1;NL.msg=null;return true}
+ NL.bench=0;NL.nails.forEach((n,i)=>nlFinishNail(n,i,[0,5,9,8][i],true));NL.stick=[];const ks=NL_TOOLS;for(let i=0;i<12;i++)NL.stick.push({k:ks[i%9],n:i%4,u:((i*7)%3-1)*9,v:((i*5)%3-1)*14,r:0.1*(i%3-1),a:1});
+ nlScene('show');NL.fade=0;NL.sT=2;NL.msg=null;return true}
 // ---------- save / load ----------
 function migrateSave(d){if(!d)return d;const v=d.v||1;
  // GRO-48: the Pet Shop room left the house (now a World Map trip), so the Game Park is room 5 (was 6). Optional flag, save stays v7; only runs once per old save.
